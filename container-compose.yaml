@@ -1,0 +1,17 @@
+services:
+  grafana:
+    image: docker.io/grafana/grafana:main
+    container_name: regap-grafana
+    restart: "no"
+    networks:
+      net:
+    ports:
+      - 127.0.0.1:5000:3000/tcp
+    volumes:
+      - "./container/grafana/config:/etc/grafana:ro"
+      - "./container/grafana/data:/var/lib/grafana"
+    environment:
+      - TZ=Europe/Berlin
+
+networks:
+  net:

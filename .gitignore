@@ -1,0 +1,14 @@
+# Caches
+**/__pycache__
+
+# Virtual environments
+venv
+
+# Tests and coverage
+.coverage
+coverage.xml
+docs/reports/tests
+
+# Project config files
+/config
+/.nicegui
