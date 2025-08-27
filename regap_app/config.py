@@ -30,7 +30,6 @@ def init_config() -> YamlConfig:
     config_general.ensure_entry("base_path", "")
     config_general.ensure_entry("serve_with_base_path", False)
     config_general.ensure_entry("expose_docs", False)
-    config_general.ensure_entry("customer_apis", [])
     config_logging = _config.add_section("logging")
     config_logging.ensure_entry("log_level", "info")
     config_server = _config.add_section("server")
@@ -41,14 +40,6 @@ def init_config() -> YamlConfig:
     config_datasources.ensure_entry("influxdb2_url", "http://influxdb:8086")
     config_datasources.ensure_entry("influxdb2_organisation", "bitmoteco")
     config_datasources.ensure_entry("influxdb2_token", "******")
-    config_db = _config.add_section("database")
-    """
-    DB_URL = "sqlite+aiosqlite:////tmp/storage.db"
-    DB_URL = "postgresql+asyncpg://user:password@host:port/dbname"
-    """
-    config_db.ensure_entry("url", "sqlite+aiosqlite:///" + str(config_db.parent.config_file.parent / "database.sql"))
-    config_db.ensure_entry("schema_support_enabled", False)
-    config_db.ensure_entry("init_file", str(config_db.parent.config_file.parent / "init_db.sql"))
 
     _config.save_config()
 

@@ -1,10 +1,13 @@
 PYTHON ?= python3
 
 APP_NAME := regap-app
+PACKAGE_NAME := $(subst -,_,$(APP_NAME))
 
 DIST_DIR := ./dist
-SRC_DIR := ./$(subst -,_,$(APP_NAME))
+SRC_DIR := ./$(PACKAGE_NAME)
+BUILD_DIR := ./build
 TESTS_DIR := ./tests
+DIST_DIR := ./dist
 
 VENV := ./venv
 VENV_ACTIVATE := $(VENV)/bin/activate
@@ -32,6 +35,7 @@ clean-pyc:
 clean: clean-pyc
 	-deactivate
 	rm -rf $(VENV)
+		rm -rf $(BUILD_DIR)
 
 .PHONY: clean-full
 clean-full: clean
@@ -57,9 +61,13 @@ $(VENV_DEV_MARKER): $(VENV_ACTIVATE) $(VENV_MARKER)
 	. $(VENV_ACTIVATE) && $(PYTHON) -m pip install -e .[dev]
 	touch $(VENV_DEV_MARKER)
 
-requirements.txt: pyproject.toml
+requirements.txt: pyproject.toml $(VENV_MARKER)
 	make clean
 	make venv
+	. $(VENV_ACTIVATE) && $(PYTHON) -m pip freeze --exclude $(APP_NAME) > $(@)
+
+requirements-dev.txt: pyproject.toml $(VENV_DEV_MARKER)
+	. $(VENV_ACTIVATE) && $(PYTHON) -m pip install -e .[dev]
 	. $(VENV_ACTIVATE) && $(PYTHON) -m pip freeze --exclude $(APP_NAME) > $(@)
 
 .PHONY: format
@@ -91,8 +99,8 @@ unittests: $(VENV_DEV_MARKER) $(SRC)
 		--coverage-report xml \
 		--coverage-report term
 
-.PHONY: build
-build: $(DIST_DIR)/$(APP_NAME)
+.phony: bin
+bin: $(DIST_DIR)/$(APP_NAME)
 
 $(DIST_DIR)/$(APP_NAME): $(VENV_DEV_MARKER) $(SRC)
 	mkdir -p "$(DIST_DIR)"
@@ -103,7 +111,7 @@ $(DIST_DIR)/$(APP_NAME): $(VENV_DEV_MARKER) $(SRC)
 		--include-package-data=nicegui \
 		--output-dir=$(DIST_DIR) \
 		--output-filename=$(APP_NAME) \
-		$(subst -,_,$(APP_NAME))/main.py
+		$(SRC_DIR)/main.py
 
 .PHONY: wheel
 wheel: $(WHEEL)

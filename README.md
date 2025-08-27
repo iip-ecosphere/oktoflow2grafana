@@ -16,15 +16,24 @@ An application to automatically create and edit Grafana dashboards.
 
 ## ToDos
 
+
+### Pre requirements
 - [x] Dashboards can be accessed by an API
 - [x] Enable experimental feature `dashboardNewLayouts` for [latest Grafana dashboard layouts](https://grafana.com/docs/grafana/latest/observability-as-code/schema-v2/)
 - [x] API for experimental features available
   - [x] API endpoint to get a dashboard (JSON)
   - [x] API endpoint to update a dashboard (JSON)
-- [ ] Evaluate existing libraries
 - [x] Create a developing workspace
   - [x] Add a Grafana instance with enabled API *v2alpha1*
-  - [x] Create PoC app
-    - [x] Manipulate an existing dashboard using API *v2alpha1*
-    - [ ] Add a restful API to receive AAS-JSON
-    - [ ] Implement business logic
+- [ ] Evaluate existing libraries
+
+### App
+- [x] Create PoC app project
+- [x] Manipulate an existing dashboard using API *v2alpha1*
+- [ ] Add an API
+  - [ ] Add a restful API to receive AAS-JSON
+- [ ] Implement business logic
+- [ ] Add graphs library
+  - [ ] Implement functions to create a simple graph with data from random walk
+    - [ ] Concept for internal graph representation
+    - [ ] Create Class(es) for internal graph representation

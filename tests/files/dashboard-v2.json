@@ -1,0 +1,1163 @@
+{
+    "assetAdministrationShells": [
+        {
+            "modelType": {
+                "name": "AssetAdministrationShell"
+            },
+            "idShort": "TestApplication",
+            "identification": {
+                "idType": "Custom",
+                "id": "TestApplication"
+            },
+            "dataSpecification": [],
+            "embeddedDataSpecifications": [],
+            "submodels": [
+                {
+                    "keys": [
+                        {
+                            "type": "AssetAdministrationShell",
+                            "local": true,
+                            "value": "TestApplication",
+                            "idType": "Custom"
+                        },
+                        {
+                            "type": "Submodel",
+                            "local": true,
+                            "value": "dashboardSpec",
+                            "idType": "Custom"
+                        }
+                    ]
+                }
+            ],
+            "asset": {
+                "modelType": {
+                    "name": "Asset"
+                },
+                "dataSpecification": [],
+                "embeddedDataSpecifications": [],
+                "idShort": "",
+                "identification": {
+                    "idType": "IRDI",
+                    "id": ""
+                },
+                "kind": "Instance"
+            },
+            "views": [],
+            "conceptDictionary": []
+        }
+    ],
+    "submodels": [
+        {
+            "idShort": "dashboardSpec",
+            "identification": {
+                "idType": "Custom",
+                "id": "dashboardSpec"
+            },
+            "dataSpecification": [],
+            "embeddedDataSpecifications": [],
+            "modelType": {
+                "name": "Submodel"
+            },
+            "kind": "Instance",
+            "submodelElements": [
+                {
+                    "modelType": {
+                        "name": "SubmodelElementCollection"
+                    },
+                    "dataSpecification": [],
+                    "embeddedDataSpecifications": [],
+                    "kind": "Instance",
+                    "value": [
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "myBucket",
+                                    "valueType": "string",
+                                    "idShort": "bucket_01",
+                                    "description": [],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "buckets",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "buckets",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "database",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "ordered": false,
+                    "allowDuplicates": false,
+                    "idShort": "database",
+                    "parent": {
+                        "keys": [
+                            {
+                                "type": "Submodel",
+                                "local": true,
+                                "value": "dashboardSpec",
+                                "idType": "Custom"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "modelType": {
+                        "name": "SubmodelElementCollection"
+                    },
+                    "dataSpecification": [],
+                    "embeddedDataSpecifications": [],
+                    "kind": "Instance",
+                    "value": [
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "timestamp",
+                                    "valueType": "string",
+                                    "idShort": "name",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "timestamp",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "ms",
+                                    "valueType": "string",
+                                    "idShort": "unit",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "timestamp",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "long",
+                                    "valueType": "string",
+                                    "idShort": "type",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "timestamp",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "timestamp",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "data",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "volts",
+                                    "valueType": "string",
+                                    "idShort": "name",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "volts",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "V",
+                                    "valueType": "string",
+                                    "idShort": "unit",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "volts",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "double",
+                                    "valueType": "string",
+                                    "idShort": "type",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "volts",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "volts",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "data",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "effective energy",
+                                    "valueType": "string",
+                                    "idShort": "name",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "effective_energy",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "A",
+                                    "valueType": "string",
+                                    "idShort": "unit",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "effective_energy",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "double",
+                                    "valueType": "string",
+                                    "idShort": "type",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "effective_energy",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "effective_energy",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "data",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "pressure",
+                                    "valueType": "string",
+                                    "idShort": "name",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "pressure",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "psi",
+                                    "valueType": "string",
+                                    "idShort": "unit",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "pressure",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "double",
+                                    "valueType": "string",
+                                    "idShort": "type",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "pressure",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "pressure",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "data",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "ordered": false,
+                    "allowDuplicates": false,
+                    "idShort": "data",
+                    "parent": {
+                        "keys": [
+                            {
+                                "type": "Submodel",
+                                "local": true,
+                                "value": "dashboardSpec",
+                                "idType": "Custom"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "modelType": {
+                        "name": "SubmodelElementCollection"
+                    },
+                    "dataSpecification": [],
+                    "embeddedDataSpecifications": [],
+                    "kind": "Instance",
+                    "value": [
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 10,
+                                    "valueType": "int",
+                                    "idShort": "xPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired horizontal position in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 10,
+                                    "valueType": "int",
+                                    "idShort": "yPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired vertical position in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 100,
+                                    "valueType": "int",
+                                    "idShort": "width",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired width in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 50,
+                                    "valueType": "int",
+                                    "idShort": "height",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired height in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "topLeft",
+                                    "valueType": "string",
+                                    "idShort": "relPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "relative position on dashboard"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "base64-oktoflow logo",
+                                    "valueType": "string",
+                                    "idShort": "img",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "optional, base64 encoded image data"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "logo",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "blocks",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 10,
+                                    "valueType": "int",
+                                    "idShort": "xPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired horizontal position in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "customer_logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 10,
+                                    "valueType": "int",
+                                    "idShort": "yPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired vertical position in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "customer_logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 100,
+                                    "valueType": "int",
+                                    "idShort": "width",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired width in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "customer_logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 50,
+                                    "valueType": "int",
+                                    "idShort": "height",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired height in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "customer_logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "topLeft",
+                                    "valueType": "string",
+                                    "idShort": "relPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "relative position on dashboard"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "customer_logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "base64-customer logo",
+                                    "valueType": "string",
+                                    "idShort": "img",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "optional, base64 encoded image data"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "customer_logo",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "customer_logo",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "blocks",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 10,
+                                    "valueType": "int",
+                                    "idShort": "xPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired horizontal position in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "title",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 10,
+                                    "valueType": "int",
+                                    "idShort": "yPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired vertical position in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "title",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 100,
+                                    "valueType": "int",
+                                    "idShort": "width",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired width in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "title",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": 50,
+                                    "valueType": "int",
+                                    "idShort": "height",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired height in pixel"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "title",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "topLeft",
+                                    "valueType": "string",
+                                    "idShort": "relPos",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "relative position on dashboard"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "title",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "My nice dashboard",
+                                    "valueType": "string",
+                                    "idShort": "caption",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "title caption"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "title",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "title",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "blocks",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "ordered": false,
+                    "allowDuplicates": false,
+                    "idShort": "blocks",
+                    "parent": {
+                        "keys": [
+                            {
+                                "type": "Submodel",
+                                "local": true,
+                                "value": "dashboardSpec",
+                                "idType": "Custom"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "parent": {
+                "keys": [
+                    {
+                        "type": "AssetAdministrationShell",
+                        "local": true,
+                        "value": "TestApplication",
+                        "idType": "Custom"
+                    }
+                ]
+            }
+        }
+    ],
+    "assets": [],
+    "conceptDescriptions": []
+}

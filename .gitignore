@@ -12,3 +12,6 @@ docs/reports/tests
 # Project config files
 /config
 /.nicegui
+
+build
+dist
