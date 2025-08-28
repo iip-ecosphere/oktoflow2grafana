@@ -1,18 +1,18 @@
+import json
 import logging
-from datetime import datetime
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, Request
-from fastapi.responses import JSONResponse, RedirectResponse, Response
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+
+from regap_app.config import get_config
+from regap_app.models.grafana.dashboard import marshal_dashboard
+from regap_app.services.converter import UpdateDashboardRequest, create_dashboard_from_octoflow
+from regap_app.services.grafana_connector import GrafanaConnectorV1
 
 # Routers
 router_api_v1 = APIRouter()
-
-
-class GenerateDashboardRequest(BaseModel):
-    token: str
-    session_id: Optional[str] = None
 
 
 # Responses
@@ -53,3 +53,18 @@ def create_not_found_response() -> JSONResponse:
 @router_api_v1.get("/version")
 async def get_version():
     return create_success_response(version="1")
+
+
+@router_api_v1.post("/update")
+async def update_dashboard(asset_administration: UpdateDashboardRequest) -> JSONResponse:
+    config = get_config(section="grafana")
+
+    dashboard = create_dashboard_from_octoflow(asset_administration)
+    dashboard_builder = dashboard.generate()
+    dashboard_json = marshal_dashboard(dashboard_builder)
+    dashboard = json.loads(dashboard_json)
+
+    connector = GrafanaConnectorV1(config["base_url"], config["token"])
+    await connector.create_or_update_dashboard(dashboard)
+
+    return create_error_response(NotImplementedError())

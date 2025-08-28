@@ -8,7 +8,6 @@ logger = logging.getLogger(__name__)
 
 
 class GrafanaConnector(ABC):
-
     API_VERSION = 0
 
     def __init__(self, base_url: str, token: str, namespace: str = "default") -> None:
@@ -24,10 +23,7 @@ class GrafanaConnector(ABC):
         raise NotImplementedError
 
     async def get_dashboard(self, uid: str) -> Dict:
-        headers = {
-            "Authorization": f"Bearer {self.token}",
-            "Accept": "application/json"
-        }
+        headers = {"Authorization": f"Bearer {self.token}", "Accept": "application/json"}
         url = self.api_dashboard_url + "/" + uid
         async with aiohttp.ClientSession() as session:
             async with session.get(url, headers=headers) as response:
@@ -37,7 +33,6 @@ class GrafanaConnector(ABC):
 
 
 class GrafanaConnectorV1(GrafanaConnector):
-
     API_VERSION = 1
 
     def __init__(self, base_url: str, token: str, namespace: str = "default") -> None:
@@ -46,7 +41,6 @@ class GrafanaConnectorV1(GrafanaConnector):
         self.api_base_url = base_url + "/api"
         self.api_dashboard_url = self.api_base_url + "/dashboards/uid"
         self.api_dashboard_db_url = self.api_base_url + "/dashboards/db"
-
 
     async def create_or_update_dashboard(self, dashboard: Dict) -> None:
         url = self.api_dashboard_db_url
@@ -62,12 +56,13 @@ class GrafanaConnectorV1(GrafanaConnector):
                 response.raise_for_status()
                 logger.info("Dashboard updated successfully.")
 
+
 class GrafanaConnectorV2(GrafanaConnector):
     """
-        GRAFANA_URL = "http://localhost:5000"
-        GRAFANA_NAMESPACE = "default"
-        GRAFANA_API_BASE = "/apis/dashboard.grafana.app/v2alpha1"
-        GRAFANA_DASHBOARD_API = f"{GRAFANA_API_BASE}/namespaces/{GRAFANA_NAMESPACE}/dashboards/"
+    GRAFANA_URL = "http://localhost:5000"
+    GRAFANA_NAMESPACE = "default"
+    GRAFANA_API_BASE = "/apis/dashboard.grafana.app/v2alpha1"
+    GRAFANA_DASHBOARD_API = f"{GRAFANA_API_BASE}/namespaces/{GRAFANA_NAMESPACE}/dashboards/"
     """
 
     API_VERSION = 2
@@ -79,7 +74,7 @@ class GrafanaConnectorV2(GrafanaConnector):
         self.api_dashboard_url = f"{self.api_base_url}/namespaces/{self.namespace}/dashboards"
 
     async def create_or_update_dashboard(self, dashboard: Dict) -> None:
-        url = f"{self.api_dashboard_url}/{dashboard["uid"]}"
+        url = f"{self.api_dashboard_url}/{dashboard['uid']}"
         headers = {
             "Authorization": f"Bearer {self.token}",
             "Accept": "application/json",
@@ -94,7 +89,7 @@ class GrafanaConnectorV2(GrafanaConnector):
                 "namespace": self.namespace,
                 "uid": dashboard["uid"],
             },
-            "spec": dashboard
+            "spec": dashboard,
         }
 
         async with aiohttp.ClientSession() as session:
