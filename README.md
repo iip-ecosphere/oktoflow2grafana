@@ -42,7 +42,7 @@ An application to automatically create and edit Grafana dashboards.
   - [x] Create Classes for internal dashboard, panel, legend, etc. representation
   - [x] Add support for timeseries, gauges and bar charts
   - [x] Add support for custom legends with min, max, mean
-  - [ ] Add support for position/placement
+  - [x] Add support for position/placement
   - [x] Add custom DataSource builder for Influx2 flux queries
     - [x] Add flux query generator
 - [x] Implement business logic (Internal -> Grafana Foundation SDK)

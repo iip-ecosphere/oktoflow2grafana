@@ -10,6 +10,7 @@ from regap_app.models.grafana import (
     LegendCalculationsEnum,
     LegendPlacementEnum,
     Panel,
+    PanelPosition,
     PanelTypesEnum,
     PanelUnitTypesEnum,
 )
@@ -29,6 +30,7 @@ class TestAPIv1Generic(unittest.IsolatedAsyncioTestCase):
             datasource_uid=INFLUX_DATASOURCE_ID,
             query='from(bucket: "test-all")',
             legend=self.legend1,
+            position=PanelPosition(height=9, width=6),
         )
 
         self.legend2 = Legend(
@@ -45,6 +47,7 @@ class TestAPIv1Generic(unittest.IsolatedAsyncioTestCase):
             datasource_uid=INFLUX_DATASOURCE_ID,
             query='from(bucket: "test-all")',
             legend=self.legend2,
+            position=PanelPosition(height=12, width=9),
         )
 
         self.panel3 = Panel(

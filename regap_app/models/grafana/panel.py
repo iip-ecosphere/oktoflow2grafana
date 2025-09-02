@@ -2,6 +2,8 @@ from enum import StrEnum
 from typing import Dict, List, Optional
 
 from grafana_foundation_sdk.builders import barchart, gauge, table, timeseries
+from grafana_foundation_sdk.models.dashboard import GridPos
+from pydantic import Field
 from pydantic.dataclasses import dataclass
 
 from regap_app.models.grafana.datasource import InfluxQueryBuilder
@@ -28,6 +30,21 @@ class PanelUnitTypesEnum(StrEnum):
 
 
 @dataclass
+class PanelPosition:
+    """Internal representation for a panel position"""
+
+    x: int = 0
+    y: int = 0
+    width: int = 12
+    height: int = 9
+
+    def generate(self):
+        pos_obj = GridPos(h=self.height, w=self.width, x=self.x, y=self.y)
+
+        return pos_obj
+
+
+@dataclass
 class Panel:
     """Internal representation for a panel/graph"""
 
@@ -44,6 +61,7 @@ class Panel:
     axis_label: Optional[str] = None
 
     legend: Optional[Legend] = None
+    position: PanelPosition = Field(default_factory=PanelPosition)
 
     def generate(self):
         match self.panel_type:
@@ -63,8 +81,9 @@ class Panel:
         panel_obj = (
             panel_obj.title(self.title)
             .unit(self.unit)
-            .with_target(datasource_obj)
+            .grid_pos(self.position.generate())
             .datasource({"uid": self.datasource_uid})
+            .with_target(datasource_obj)
         )
 
         if self.description:
