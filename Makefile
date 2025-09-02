@@ -134,3 +134,6 @@ container-image-release: container-image-base requirements.txt $(BIN)
 .PHONY: run-container-image-release
 run-container-image-release: container-image-release
 	docker run --rm -it -p 8080:8080 bitmotec/$(APP_NAME)-release:latest
+
+README.pdf: README.md
+	pandoc README.md -o $(@)

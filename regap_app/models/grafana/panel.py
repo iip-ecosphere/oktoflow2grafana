@@ -1,5 +1,5 @@
 from enum import StrEnum
-from typing import Optional
+from typing import Dict, List, Optional
 
 from grafana_foundation_sdk.builders import barchart, gauge, table, timeseries
 from pydantic.dataclasses import dataclass
@@ -31,12 +31,12 @@ class PanelUnitTypesEnum(StrEnum):
 class Panel:
     """Internal representation for a panel/graph"""
 
-    panel_type: PanelTypesEnum
     title: str
     unit: PanelUnitTypesEnum | str
     datasource_uid: str
-    query: str
+    query: str | Dict[str, str | List[str]]
 
+    panel_type: PanelTypesEnum = PanelTypesEnum.TIMESERIES
     description: Optional[str] = None
     display_name: Optional[str] = None
     axis_max_soft: Optional[int] = None

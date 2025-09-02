@@ -15,8 +15,8 @@ class Dashboard:
 
     title: str
     uid: str
-    tags: List[str]
 
+    tags: List[str] = Field(default_factory=list)
     time_from: str = "now-1d"
     time_to: str = "now"
     timezone: type(TimeZoneBrowser) = TimeZoneBrowser

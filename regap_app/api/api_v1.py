@@ -4,7 +4,6 @@ from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
 
 from regap_app.config import get_config
 from regap_app.models.grafana.dashboard import marshal_dashboard
@@ -59,12 +58,18 @@ async def get_version():
 async def update_dashboard(asset_administration: UpdateDashboardRequest) -> JSONResponse:
     config = get_config(section="grafana")
 
-    dashboard = create_dashboard_from_octoflow(asset_administration)
-    dashboard_builder = dashboard.generate()
-    dashboard_json = marshal_dashboard(dashboard_builder)
-    dashboard = json.loads(dashboard_json)
+    try:
+        dashboard = create_dashboard_from_octoflow(asset_administration)
+        dashboard_builder = dashboard.generate()
+        dashboard_json = marshal_dashboard(dashboard_builder)
+        dashboard = json.loads(dashboard_json)
+    except Exception as err:
+        return create_error_response(err)
 
-    connector = GrafanaConnectorV1(config["base_url"], config["token"])
-    await connector.create_or_update_dashboard(dashboard)
+    try:
+        connector = GrafanaConnectorV1(config["base_url"], config["token"])
+        await connector.create_or_update_dashboard(dashboard)
+    except Exception as err:
+        return create_error_response(err)
 
-    return create_error_response(NotImplementedError())
+    return create_success_response()

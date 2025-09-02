@@ -1,4 +1,4 @@
-from typing import Any, Optional, Self
+from typing import Any, Dict, List, Optional, Self
 
 from grafana_foundation_sdk.cog import builder
 from grafana_foundation_sdk.cog import runtime as cogruntime
@@ -14,7 +14,11 @@ class InfluxQuery(cogvariants.Dataquery):
     datasource: Optional[str] = None
 
     def __init__(
-        self, query: str, datasource: Optional[str] = None, ref_id: Optional[str] = None, hide: Optional[bool] = None
+        self,
+        query: str | Dict[str, str],
+        datasource: Optional[str] = None,
+        ref_id: Optional[str] = None,
+        hide: Optional[bool] = None,
     ):
         self.query = query
         self.datasource = datasource
@@ -23,7 +27,7 @@ class InfluxQuery(cogvariants.Dataquery):
 
     def to_json(self) -> dict[str, object]:
         payload: dict[str, object] = {
-            "query": self.query,
+            "query": self.ensure_flux_query(),
         }
         if self.datasource is not None:
             payload["datasource"] = {"uid": self.datasource}
@@ -34,7 +38,7 @@ class InfluxQuery(cogvariants.Dataquery):
         return payload
 
     @classmethod
-    def from_json(cls, data: dict[str, Any]) -> Self:
+    def from_json(cls, data: dict[str, List[str]]) -> Self:
         args: dict[str, Any] = {}
 
         if "query" in data:
@@ -48,6 +52,49 @@ class InfluxQuery(cogvariants.Dataquery):
 
         return cls(**args)
 
+    def ensure_flux_query(self) -> str:
+        if isinstance(self.query, str):
+            return self.query
+
+        flux_query = ""
+
+        # Bucket
+        if "bucket" not in self.query:
+            raise ValueError("'bucket' is missing from query parameters")
+        flux_query += f'from(bucket: "{self.query["bucket"]}")'
+
+        # Time range
+        if "start" not in self.query:
+            start_date = "v.timeRangeStart"
+        else:
+            start_date = self.query["start"]
+        if "stop" not in self.query:
+            stop_date = "v.timeRangeStop"
+        else:
+            stop_date = self.query["stop"]
+        flux_query += f" |> range(start: {start_date}, stop: {stop_date})"
+
+        # Measurement
+        if "measurement" not in self.query:
+            raise ValueError("'measurement' is missing from query parameters")
+        flux_query += f' |> filter(fn: (r) => r["_measurement"] == "{self.query["measurement"]}")'
+
+        # Field
+        if "fields" not in self.query:
+            raise ValueError("'fields' is missing from query parameters")
+        field_filter = ""
+        for index, field in enumerate(self.query["fields"]):
+            field_filter += f'r["_field"] == "{field}"' if index == 0 else f' or r["_field"] == "{field}"'
+        flux_query += f" |> filter(fn: (r) => {field_filter})"
+
+        if "drop" in self.query:
+            flux_query += f" |> drop(columns: [{' ,'.join(f'"{column}"' for column in self.query['drops'])}])"
+
+        if "last" in self.query and self.query["last"]:
+            flux_query += " |> last()"
+
+        return flux_query
+
 
 def influx_query_variant_config() -> cogruntime.DataqueryConfig:
     return cogruntime.DataqueryConfig(
@@ -59,7 +106,7 @@ def influx_query_variant_config() -> cogruntime.DataqueryConfig:
 class InfluxQueryBuilder(builder.Builder[InfluxQuery]):
     _internal: InfluxQuery
 
-    def __init__(self, query: str, datasource: str):
+    def __init__(self, query: str | Dict[str, str | List[str]], datasource: str):
         self._internal = InfluxQuery(query=query, datasource=datasource)
 
     def build(self) -> InfluxQuery:

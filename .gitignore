@@ -15,3 +15,7 @@ docs/reports/tests
 
 build
 dist
+
+README.pdf
+
+container/grafana/data

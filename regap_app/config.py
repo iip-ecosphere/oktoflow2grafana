@@ -36,10 +36,10 @@ def init_config() -> YamlConfig:
     config_server.ensure_entry("host", "0.0.0.0")
     config_server.ensure_entry("port", 8080)
     config_server.ensure_entry("workers", 1)
-    config_datasources = _config.add_section("datasources")
-    config_datasources.ensure_entry("influxdb2_url", "http://influxdb:8086")
-    config_datasources.ensure_entry("influxdb2_organisation", "bitmoteco")
-    config_datasources.ensure_entry("influxdb2_token", "******")
+    config_grafana = _config.add_section("grafana")
+    config_grafana.ensure_entry("base_url", "http://localhost:3000")
+    config_grafana.ensure_entry("token", "******")
+    config_grafana.ensure_entry("source_uid", "******")
 
     _config.save_config()
 
