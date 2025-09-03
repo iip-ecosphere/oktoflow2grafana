@@ -12,7 +12,7 @@ class UpdateDashboardRequest(BaseModel):
     submodels: Any
 
 
-def create_dashboard_from_octoflow(asset_administration: UpdateDashboardRequest) -> Dashboard:
+def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest) -> Dashboard:
     config_grafana = get_config(section="grafana")
 
     datasource_uid = config_grafana["datasource_uid"]
@@ -47,7 +47,7 @@ def create_dashboard_from_octoflow(asset_administration: UpdateDashboardRequest)
                                     datasource_uid=datasource_uid,
                                     query={
                                         "bucket": database_bucket,
-                                        "measurement": "octoflow",
+                                        "measurement": "oktoflow",
                                         "fields": [panel_name],
                                     },
                                 )

@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from regap_app.config import get_config
 from regap_app.models.grafana.dashboard import marshal_dashboard
-from regap_app.services.converter import UpdateDashboardRequest, create_dashboard_from_octoflow
+from regap_app.services.converter import UpdateDashboardRequest, create_dashboard_from_oktoflow
 from regap_app.services.grafana_connector import GrafanaConnectorV1
 
 # Routers
@@ -59,7 +59,7 @@ async def update_dashboard(asset_administration: UpdateDashboardRequest) -> JSON
     config = get_config(section="grafana")
 
     try:
-        dashboard = create_dashboard_from_octoflow(asset_administration)
+        dashboard = create_dashboard_from_oktoflow(asset_administration)
         dashboard_builder = dashboard.generate()
         dashboard_json = marshal_dashboard(dashboard_builder)
         dashboard = json.loads(dashboard_json)

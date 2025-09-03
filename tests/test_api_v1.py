@@ -82,7 +82,7 @@ class TestAPIv1Generic(unittest.IsolatedAsyncioTestCase):
 
     async def test_update_dashboard(self):
         with (
-            mock.patch("regap_app.api.api_v1.create_dashboard_from_octoflow", return_value=self.dashboard),
+            mock.patch("regap_app.api.api_v1.create_dashboard_from_oktoflow", return_value=self.dashboard),
             mock.patch("regap_app.api.api_v1.get_config", return_value=self.config),
         ):
             await update_dashboard(None)
