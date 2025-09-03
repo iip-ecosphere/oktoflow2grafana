@@ -5,13 +5,13 @@ An application to automatically create and edit Grafana dashboards.
 
 ## Existing libraries
 
-|Library/Tool|Classic API *v0alpha1* Support|New *v2alpha1* API Support|Import Existing Dashboards|Pythonic Manipulation|
-|-|-|-|-|-|
-|[grafanalib](https://github.com/weaveworks/grafanalib)|Yes|No|No|Yes|
-|grafana-client|Yes|No|Yes|Yes|
-|grafana_dashboard_manager|Yes|No|Yes|No|
-|grafana-dashboard-python|Yes|?|Yes|Yes|
-|[Grafana Foundation SDK](https://grafana.com/docs/grafana/latest/observability-as-code/foundation-sdk/) (offical)|Yes|Not yet|No|Yes|
+| Library/Tool                                                                                                      | Classic API *v0alpha1* Support | New *v2alpha1* API Support | Import Existing Dashboards | Pythonic Manipulation |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------ | -------------------------- | -------------------------- | --------------------- |
+| [grafanalib](https://github.com/weaveworks/grafanalib)                                                            | Yes                            | No                         | No                         | Yes                   |
+| grafana-client                                                                                                    | Yes                            | No                         | Yes                        | Yes                   |
+| grafana_dashboard_manager                                                                                         | Yes                            | No                         | Yes                        | No                    |
+| grafana-dashboard-python                                                                                          | Yes                            | ?                          | Yes                        | Yes                   |
+| [Grafana Foundation SDK](https://grafana.com/docs/grafana/latest/observability-as-code/foundation-sdk/) (offical) | Yes                            | Not yet                    | No                         | Yes                   |
 
 > *last updated: 08.2025*
 
@@ -49,14 +49,56 @@ An application to automatically create and edit Grafana dashboards.
 - [ ] Implement business logic (Octoflow -> Internal)
 - [ ] Error logging and handling
 
-
-## Data Flow Concept
-
-![data-flow-concept](./docs/img/data-flow-concept.drawio.png)
-
-
 ## Internal Representation
 
 The internal abstraction for the various dashboard parts only support a small subset of all available settings for each element.
 This enables rapid implementation of the elements that are most likely to be used at this point in time for the current project plan.
 **Additional settings elements can be easily added if required.**
+
+### Data Flow Concept
+
+![data-flow-concept](./docs/img/data-flow-concept.drawio.png)
+
+### Objects and Oktoflow mapping
+
+Available and/or needed parameters from Oktoflow to build internal representation
+
+| Object          | Member         | Datatype                 | Optional | Description                                         | AAS-Target |
+| --------------- | -------------- | ------------------------ | -------- | --------------------------------------------------- | ---------- |
+| `Dashboard`     | title          | str                      |          |                                                     |            |
+|                 | uid            | str                      | -        | could be generated from title                       |            |
+|                 | tags           | List[str]                | x        |                                                     |            |
+|                 | time_from      | str \| int               | x        | Influx time as string or unix timestamp as integer  |            |
+|                 | time_to        | str \| int               | x        | Influx time as string or unix timestamp as integer  |            |
+|                 | timezone       | str                      | x        | Needs internal mapping                              |            |
+|                 | panels         | List[`Panel`]            | x        |                                                     |            |
+|                 | rows           | Dict[str, List[`Panel`]] | x        |                                                     |            |
+|                 |                |                          |          |                                                     |            |
+| `Panel`         | title          | str                      |          |                                                     |            |
+|                 | unit           | str                      |          |                                                     |            |
+|                 | datasource_uid | str                      |          | Datasource id from Grafana                          |            |
+|                 | bucket         | str                      |          | InfluxDB bucket                                     |            |
+|                 | measurement    | str                      |          | InfluxDB measurement in bucket                      |            |
+|                 | fields         | str                      |          | InfluxDB fields in measurement                      |            |
+|                 | panel_type     | str                      | x        | Needs internal mapping                              |            |
+|                 | description    | str                      | x        |                                                     |            |
+|                 | display_name   | str                      | x        | Name of graph in panel (needs support for multiple) |            |
+|                 | axis_max_soft  | int                      | x        |                                                     |            |
+|                 | axis_min_soft  | int                      | x        |                                                     |            |
+|                 | axis_label     | str                      | x        |                                                     |            |
+|                 | legend         | `Legend`                 | x        | Don't set to hide legend                            |            |
+|                 | position       | `PanelPosition`          | x        | Don't set to use auto positioning                   |            |
+|                 |                |                          |          |                                                     |            |
+| `Legend`        | as_table       | boolean                  | x        |                                                     |            |
+|                 | placement      | str                      | x        | ["left"\|"bottom"\|etc] Needs internal mapping      |            |
+|                 | calculations   | List[str]                | x        | ["min","max","mean"] Needs internal mapping         |            |
+|                 |                |                          |          |                                                     |            |
+| `PanelPosition` | x              | int                      | x        |                                                     |            |
+|                 | y              | int                      | x        |                                                     |            |
+|                 | width          | int                      | x        |                                                     |
+|                 | height         | int                      | x        |                                                     |
+|                 |                |                          | x        |                                                     |            |
+
+### Units
+
+[Grafana Unit Format](https://github.com/grafana/grafana/blob/main/packages/grafana-data/src/valueFormats/categories.ts)
