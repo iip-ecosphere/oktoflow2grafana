@@ -108,3 +108,24 @@ class TestAPIv1Example(unittest.IsolatedAsyncioTestCase):
             mock.patch("regap_app.api.api_v1.get_config", return_value=self.config),
         ):
             await update_dashboard(input_aas)
+
+class TestAPIv1Real(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self) -> None:
+        self.config = {
+            "base_url": "http://localhost:5000",
+            "token": "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d",
+            "datasource_uid": "few9wr4ql6osgb",
+        }
+
+    async def test_update_dashboard(self):
+        input_file = Path(__file__).parent / "files" / "ReGaPApp.json"
+
+        with input_file.open("r") as fp:
+            input_aas_raw = json.loads(fp.read())
+
+        input_aas = UpdateDashboardRequest(**input_aas_raw)
+
+        with (
+            mock.patch("regap_app.api.api_v1.get_config", return_value=self.config),
+        ):
+            await update_dashboard(input_aas)
