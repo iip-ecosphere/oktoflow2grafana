@@ -7,7 +7,11 @@ from fastapi.responses import JSONResponse
 
 from regap_app.config import get_config
 from regap_app.models.grafana.dashboard import marshal_dashboard
-from regap_app.services.converter import UpdateDashboardRequest, create_dashboard_from_oktoflow
+from regap_app.services.converter import (
+    UpdateDashboardRequest,
+    create_dashboard_from_oktoflow,
+    create_datasources_from_oktoflow,
+)
 from regap_app.services.grafana_connector import GrafanaConnectorV1
 
 # Routers
@@ -67,7 +71,15 @@ async def update_dashboard(asset_administration: UpdateDashboardRequest) -> JSON
         return create_error_response(err)
 
     try:
+        datasources = create_datasources_from_oktoflow(asset_administration)
+    except Exception as err:
+        return create_error_response(err)
+
+    try:
         connector = GrafanaConnectorV1(config["base_url"], config["token"])
+        for datasource in datasources:
+            datasource_json = datasource.generate()
+            await connector.create_or_update_datasource(datasource_json)
         await connector.create_or_update_dashboard(dashboard)
     except Exception as err:
         return create_error_response(err)

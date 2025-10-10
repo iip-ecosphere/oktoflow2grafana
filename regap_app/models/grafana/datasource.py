@@ -4,6 +4,40 @@ from grafana_foundation_sdk.cog import builder
 from grafana_foundation_sdk.cog import runtime as cogruntime
 from grafana_foundation_sdk.cog import variants as cogvariants
 from grafana_foundation_sdk.cog.runtime import register_dataquery_variant
+from pydantic.dataclasses import Field, dataclass
+
+
+@dataclass
+class Datasource:
+    name: str
+    uid: str
+
+
+@dataclass
+class InfluxDB2Datasource(Datasource):
+    url: str
+    organization: str
+    token: str
+    default_bucket: Optional[str] = Field(default=None)
+
+    def generate(self) -> Dict[str, Any]:
+        datasource = {
+            "uid": self.uid,
+            "name": self.name,
+            "type": "influxdb",
+            "access": "proxy",
+            "url": self.url,
+            "jsonData": {
+                "tlsSkipVerify": True,
+                "pdcInjected": False,
+                "httpMode": "POST",
+                "organization": self.organization,
+                "defaultBucket": self.default_bucket if self.default_bucket else self.organization,
+                "version": "Flux",
+            },
+            "secureJsonData": {"token": self.token},
+        }
+        return datasource
 
 
 class InfluxQuery(cogvariants.Dataquery):

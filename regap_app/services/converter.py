@@ -1,10 +1,10 @@
 import logging
-from typing import Any
+from typing import Any, List
 
 from pydantic import BaseModel
 
 from regap_app.config import get_config
-from regap_app.models.grafana import Dashboard, Legend, Panel, PanelTypesEnum
+from regap_app.models.grafana import Dashboard, Datasource, InfluxDB2Datasource, Legend, Panel, PanelTypesEnum
 
 
 class UpdateDashboardRequest(BaseModel):
@@ -36,14 +36,6 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                     panel_type
                     description
                     displayName
-
-            db
-                InfluxDB_Connector
-                    uid
-                    url
-                    organization
-
-
     """
 
     panels = []
@@ -96,8 +88,6 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                         },
                                     )
                                 )
-                        elif collection["idShort"] == "db":
-                            pass
 
                     dashboard = Dashboard(
                         title=dashboard_title,
@@ -107,3 +97,42 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                     )
 
     return dashboard
+
+
+def create_datasources_from_oktoflow(asset_administration: UpdateDashboardRequest) -> List[InfluxDB2Datasource]:
+    """
+    idShorts:
+        Dashboard
+            db
+                InfluxDB_Connector
+                    uid
+                    url
+                    organization
+    """
+
+    datasources = []
+
+    for submodel in asset_administration.submodels:
+        if submodel["idShort"] == "dashboardSpec":
+            for submodel_element in submodel["submodelElements"]:
+                if submodel_element["idShort"] == "Dashboard":
+                    for collection in submodel_element["value"]:
+                        if collection["idShort"] == "db":
+                            for db in collection.get("value", []):
+                                db_config = {
+                                    "name": db["idShort"],
+                                    "token": "not sent",
+                                }
+                                for value in db["value"]:
+                                    id = value["idShort"]
+                                    if id in (
+                                        "uid",
+                                        "url",
+                                        "organization",
+                                        "token",
+                                    ):
+                                        db_config[id] = value["value"]
+
+                                datasources.append(InfluxDB2Datasource(**db_config))
+
+    return datasources

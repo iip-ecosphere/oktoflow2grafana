@@ -10,6 +10,7 @@ from grafana_foundation_sdk.models.common import TimeZoneBrowser
 
 from regap_app.models.grafana import (
     Dashboard,
+    InfluxDB2Datasource,
     Legend,
     LegendCalculationsEnum,
     Panel,
@@ -81,6 +82,17 @@ class TestGrafanaConnectorV1(TestGrafanaConnectorBase):
         dashboard_json = marshal_dashboard(dashboard_builder)
         dashboard = json.loads(dashboard_json)
         await self.connector.create_or_update_dashboard(dashboard)
+
+    async def test_create_or_update_datasource(self) -> None:
+        influxdb_datasource = InfluxDB2Datasource(
+            name="Test Influx Datasource",
+            uid="test-influx-datasource",
+            url="http://localhost:1234",
+            organisation="test-organisation",
+            token="test-token",
+        )
+        datasource = influxdb_datasource.generate()
+        await self.connector.create_or_update_datasource(datasource)
 
     async def test_get_dashboard(self) -> None:
         dashboard = await self.connector.get_dashboard(uid=self.dashboard.uid)

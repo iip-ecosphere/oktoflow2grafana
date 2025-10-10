@@ -109,6 +109,7 @@ class TestAPIv1Example(unittest.IsolatedAsyncioTestCase):
         ):
             await update_dashboard(input_aas)
 
+
 class TestAPIv1Real(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self) -> None:
         self.config = {
