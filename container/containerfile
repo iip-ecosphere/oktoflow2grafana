@@ -1,0 +1,35 @@
+ARG REGISTRY="docker.io/library"
+ARG BASE_IMAGE="python:3.13-slim"
+
+FROM ${REGISTRY}/${BASE_IMAGE} AS base
+
+ENV ARCH=x64
+ENV VIRTUAL_ENV=/app/venv
+ENV PATH="$VIRTUAL_ENV/bin:$PATH"
+
+WORKDIR /app
+
+RUN set -ex \
+    && export DEBIAN_FRONTEND=noninteractive && apt-get update && apt-get install -y --no-install-recommends \
+      git \
+    && rm -rf /var/cache/apt/archives /var/lib/apt/lists/*
+
+RUN set -ex \
+    && python3 -m venv $VIRTUAL_ENV
+
+COPY requirements.txt /app/
+
+RUN set -ex \
+    . $VIRTUAL_ENV/bin/activate && pip install -r requirements.txt \
+    && rm requirements.txt
+
+FROM base AS release
+
+COPY regap_app /app/regap_app
+
+RUN set -ex \
+    ls -sr ./regap_app $VIRTUAL_ENV/lib/python3.13/site-packages/
+
+EXPOSE 8080
+
+CMD ["sh", "-c", ". $VIRTUAL_ENV/bin/activate && python -m regap_app"]

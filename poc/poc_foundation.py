@@ -7,7 +7,7 @@ from grafana_foundation_sdk.models.common import TimeZoneBrowser
 from grafana_foundation_sdk.models import units
 
 # Add your Grafana URL and API token here
-GRAFANA_URL = "http://localhost:5000"  # Replace with your Grafana instance URL
+GRAFANA_URL = "http://localhost:3000"  # Replace with your Grafana instance URL
 API_TOKEN = "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d"  # Replace with your API token
 
 HEADERS = {

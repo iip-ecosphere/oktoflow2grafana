@@ -1,4 +1,34 @@
 services:
+
+  regap-app:
+    image: bitmotec/regap-app:latest
+    container_name: regap-app
+    restart: "no"
+    networks:
+      net:
+    ports:
+      - 8080:8080/tcp
+    volumes:
+      - "./container/regap-app/config:/app/config"
+    environment:
+      - TZ=Europe/Berlin
+
+  influxdb:
+    image: docker.io/library/influxdb:2-alpine
+    container_name: regap-influxdb
+    restart: "no"
+    networks:
+      net:
+    ports:
+      - 8086:8086/tcp
+    volumes:
+      - "./container/influxdb/data:/var/lib/influxdb2"
+    environment:
+      - TZ=Europe/Berlin
+      - INFLUXD_LOG_LEVEL=warning
+      - INFLUXD_FLUX_LOG_ENABLED=false
+      - INFLUXD_NO_TASKS=false
+
   grafana:
     image: docker.io/grafana/grafana:main
     container_name: regap-grafana
@@ -6,7 +36,7 @@ services:
     networks:
       net:
     ports:
-      - 127.0.0.1:5000:3000/tcp
+      - 3000:3000/tcp
     volumes:
       - "./container/grafana/config:/etc/grafana:ro"
       - "./container/grafana/data:/var/lib/grafana"

@@ -1,0 +1,13 @@
+general:
+    base_path: ''
+    expose_docs: true
+    serve_with_base_path: false
+grafana:
+    base_url: http://grafana:3000
+    token: glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d
+logging:
+    log_level: info
+server:
+    host: 0.0.0.0
+    port: 8080
+    workers: 1

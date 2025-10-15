@@ -1,4 +1,5 @@
 PYTHON ?= python3
+CONTAINER_CMD ?= docker
 
 APP_NAME := regap-app
 PACKAGE_NAME := $(subst -,_,$(APP_NAME))
@@ -121,19 +122,19 @@ $(WHEEL): $(SRC) pyproject.toml $(VENV)
 
 .PHONY: container-image-base
 container-image-base: requirements.txt
-	docker build --load --target base -t bitmotec/$(APP_NAME)-base:latest -f container/containerfile .
-
-.PHONY: container-image-dev
-container-image-dev: container-image-base requirements.txt
-	docker build --load --target dev -t bitmotec/$(APP_NAME)-dev:latest -f container/containerfile .
+	$(CONTAINER_CMD) build --load --target base -t bitmotec/$(APP_NAME)-base:latest -f container/containerfile .
 
 .PHONY: container-image-release
 container-image-release: container-image-base requirements.txt $(BIN)
-	docker build --load --progress=plain --target release --build-arg BIN=$(BIN) -t bitmotec/$(APP_NAME):$(VERSION) -t bitmotec/$(APP_NAME):latest -f container/containerfile .
+	$(CONTAINER_CMD) build --load --progress=plain --target release --build-arg BIN=$(BIN) -t bitmotec/$(APP_NAME):$(VERSION) -t bitmotec/$(APP_NAME):latest -f container/containerfile .
 
 .PHONY: run-container-image-release
 run-container-image-release: container-image-release
-	docker run --rm -it -p 8080:8080 bitmotec/$(APP_NAME)-release:latest
+	$(CONTAINER_CMD) run --rm -it -p 8080:8080/tcp bitmotec/$(APP_NAME):latest
 
-README.pdf: README.md
-	pandoc README.md -o $(@)
+.PHONY: run-container-project
+run-container-project: container-compose.yaml container-image-release
+	$(CONTAINER_CMD) compose up
+
+README.pdf: $(VENV_DEV_MARKER) README.md
+	. $(VENV)/bin/activate && pandoc README.md -o $(@)

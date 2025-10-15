@@ -73,7 +73,7 @@ class TestGrafanaConnectorV1(TestGrafanaConnectorBase):
     async def asyncSetUp(self) -> None:
         await super().asyncSetUp()
 
-        self.connector = GrafanaConnectorV1("http://localhost:5000", "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d")
+        self.connector = GrafanaConnectorV1("http://localhost:3000", "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d")
 
         # self.skipTest("Only Grafana API v2 enabled")
 
@@ -104,7 +104,7 @@ class TestGrafanaConnectorV2(TestGrafanaConnectorBase):
     async def asyncSetUp(self) -> None:
         await super().asyncSetUp()
 
-        self.connector = GrafanaConnectorV2("http://localhost:5000", "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d")
+        self.connector = GrafanaConnectorV2("http://localhost:3000", "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d")
 
         self.skipTest("Only Grafana API v1 enabled")
 

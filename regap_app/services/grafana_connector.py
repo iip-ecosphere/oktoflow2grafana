@@ -97,7 +97,7 @@ class GrafanaConnectorV1(GrafanaConnector):
 
 class GrafanaConnectorV2(GrafanaConnector):
     """
-    GRAFANA_URL = "http://localhost:5000"
+    GRAFANA_URL = "http://localhost:3000"
     GRAFANA_NAMESPACE = "default"
     GRAFANA_API_BASE = "/apis/dashboard.grafana.app/v2alpha1"
     GRAFANA_DASHBOARD_API = f"{GRAFANA_API_BASE}/namespaces/{GRAFANA_NAMESPACE}/dashboards/"

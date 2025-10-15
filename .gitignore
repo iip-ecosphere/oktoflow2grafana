@@ -16,6 +16,9 @@ docs/reports/tests
 build
 dist
 
-README.pdf
+*.egg-info
 
-container/grafana/data
+container/grafana
+container/influxdb
+
+README.pdf

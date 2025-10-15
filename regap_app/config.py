@@ -39,7 +39,6 @@ def init_config() -> YamlConfig:
     config_grafana = _config.add_section("grafana")
     config_grafana.ensure_entry("base_url", "http://localhost:3000")
     config_grafana.ensure_entry("token", "******")
-    config_grafana.ensure_entry("source_uid", "******")
 
     _config.save_config()
 

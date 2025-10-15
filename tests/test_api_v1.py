@@ -75,7 +75,7 @@ class TestAPIv1Generic(unittest.IsolatedAsyncioTestCase):
         )
 
         self.config = {
-            "base_url": "http://localhost:5000",
+            "base_url": "http://localhost:3000",
             "token": "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d",
             "datasource_uid": "few9wr4ql6osgb",
         }
@@ -91,7 +91,7 @@ class TestAPIv1Generic(unittest.IsolatedAsyncioTestCase):
 class TestAPIv1Example(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self) -> None:
         self.config = {
-            "base_url": "http://localhost:5000",
+            "base_url": "http://localhost:3000",
             "token": "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d",
             "datasource_uid": "few9wr4ql6osgb",
         }
@@ -113,7 +113,7 @@ class TestAPIv1Example(unittest.IsolatedAsyncioTestCase):
 class TestAPIv1Real(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self) -> None:
         self.config = {
-            "base_url": "http://localhost:5000",
+            "base_url": "http://localhost:3000",
             "token": "glsa_eLneKBWr9fyBBkSkUMJn4PLzz7iWfE2c_63c93a5d",
             "datasource_uid": "few9wr4ql6osgb",
         }
