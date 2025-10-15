@@ -25,7 +25,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "ruff",
-    "coverage"
+    "coverage",
+    "pandoc"
 ]
 
 [build-system]
