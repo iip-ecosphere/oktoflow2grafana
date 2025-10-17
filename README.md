@@ -3,6 +3,39 @@
 An application to automatically create and edit Grafana dashboards.
 
 
+## How to use this app
+
+### Requirements
+* docker or podman with compose
+* git
+* GNU make
+
+### Info
+InfluxDB login:
+- User: admin
+- Password: adminadmin
+
+Grafana login:
+- User: admin
+- Password: adminadmin
+
+### Start all required containers
+```
+$> make run-container-project
+OR
+$> make run-container-project CONTAINER_CMD=podman
+```
+
+### Create an API read access token for the desired InfluxDB bucket(s)
+Open `http://localhost:8086` login in and create and save the access token.
+This token needs, together with the bucket, to be passed to the app via the JSON.
+
+### Create the dashboard
+Open `http://localhost:8080/docs` and try the update route. Post the JSON to the endpoint. For direct posting use `http://localhost:8080/api/v1/update`
+
+### Inspect the dashboard
+Open `http://localhost:3000` login in and check the previously created dashboard
+
 ## Existing libraries
 
 | Library/Tool                                                                                                      | Classic API *v0alpha1* Support | New *v2alpha1* API Support | Import Existing Dashboards | Pythonic Manipulation |
@@ -45,8 +78,11 @@ An application to automatically create and edit Grafana dashboards.
   - [x] Add support for position/placement
   - [x] Add custom DataSource builder for Influx2 flux queries
     - [x] Add flux query generator
+- Add mapping classes for Octoflow -> Grafana Datasource conversion
+  - [x] Implement functions to create a data source via API
+  - [x] Concept for internal representation
 - [x] Implement business logic (Internal -> Grafana Foundation SDK)
-- [ ] Implement business logic (Octoflow -> Internal)
+- [x] Implement business logic (Octoflow -> Internal)
 - [ ] Error logging and handling
 
 ## Internal Representation
