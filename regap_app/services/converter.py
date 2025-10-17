@@ -39,11 +39,16 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
     """
 
     panels = []
+    rows = {}
 
     for submodel in asset_administration.submodels:
         if submodel["idShort"] == "dashboardSpec":
             for submodel_element in submodel["submodelElements"]:
-                if submodel_element["idShort"] == "Dashboard":
+                if submodel_element["idShort"] == "Rows":
+                    for collection in submodel_element["value"]:
+                        row_uid = collection["idShort"]
+                        rows[row_uid] = []
+                elif submodel_element["idShort"] == "Dashboard":
                     for collection in submodel_element["value"]:
                         if collection["idShort"] == "title":
                             dashboard_title = collection.get("value", "ReGaPApp Dashboard")
@@ -65,6 +70,7 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                         "measurement",
                                         "description",
                                         "displayName",
+                                        "row",
                                     ):
                                         panel_config[id] = value["value"]
                                     elif id == "fields":
@@ -73,26 +79,30 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                     elif id == "panel_type":
                                         panel_config[id] = PanelTypesEnum(value["value"])
 
-                                panels.append(
-                                    Panel(
-                                        panel_type=panel_config["panel_type"],
-                                        title=panel_config["title"],
-                                        description=panel_config["description"],
-                                        display_name=panel_config["displayName"],
-                                        unit=panel_config["unit"],
-                                        datasource_uid=panel_config["datasource_uid"],
-                                        query={
-                                            "bucket": panel_config["bucket"],
-                                            "measurement": panel_config["measurement"],
-                                            "fields": panel_config["fields"],
-                                        },
-                                    )
+                                panel_obj = Panel(
+                                    panel_type=panel_config["panel_type"],
+                                    title=panel_config["title"],
+                                    description=panel_config["description"],
+                                    display_name=panel_config["displayName"],
+                                    unit=panel_config["unit"],
+                                    datasource_uid=panel_config["datasource_uid"],
+                                    query={
+                                        "bucket": panel_config["bucket"],
+                                        "measurement": panel_config["measurement"],
+                                        "fields": panel_config["fields"],
+                                    },
                                 )
+
+                                if "row" in panel_config:
+                                    rows[panel_config["row"]].append(panel_obj)
+                                else:
+                                    panels.append(panel_obj)
 
                     dashboard = Dashboard(
                         title=dashboard_title,
                         uid=dashboard_uid,
                         tags=dashboard_tags,
+                        rows=rows,
                         panels=panels,
                     )
 

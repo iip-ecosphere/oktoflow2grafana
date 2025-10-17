@@ -119,14 +119,15 @@ class TestAPIv1Real(unittest.IsolatedAsyncioTestCase):
         }
 
     async def test_update_dashboard(self):
-        input_file = Path(__file__).parent / "files" / "ReGaPApp.json"
+        for file_name in ("MdzhApp.json", "ReGaPApp.json"):
+            input_file = Path(__file__).parent / "files" / file_name
 
-        with input_file.open("r") as fp:
-            input_aas_raw = json.loads(fp.read())
+            with input_file.open("r") as fp:
+                input_aas_raw = json.loads(fp.read())
 
-        input_aas = UpdateDashboardRequest(**input_aas_raw)
+            input_aas = UpdateDashboardRequest(**input_aas_raw)
 
-        with (
-            mock.patch("regap_app.api.api_v1.get_config", return_value=self.config),
-        ):
-            await update_dashboard(input_aas)
+            with (
+                mock.patch("regap_app.api.api_v1.get_config", return_value=self.config),
+            ):
+                await update_dashboard(input_aas)
