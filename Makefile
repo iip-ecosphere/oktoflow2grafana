@@ -15,7 +15,7 @@ VENV_ACTIVATE := $(VENV)/bin/activate
 VENV_DEV_MARKER := $(VENV)/development
 VENV_MARKER := $(VENV)/base
 
-VERSION ?= $(shell git describe --tags --always --dirty)
+VERSION ?= $(shell git describe --tags --always --dirty || echo 0.0.0)
 LICENSE := UNLICENSED
 
 SRC := $(shell find "$(SRC_DIR)" -type f -name '*.py')
@@ -50,26 +50,17 @@ $(VENV_ACTIVATE):
 .PHONY: venv
 venv: $(VENV_MARKER)
 
-$(VENV_MARKER): $(VENV_ACTIVATE)
+$(VENV_MARKER) requirements.txt: $(VENV_ACTIVATE)
 	rm -f $(VENV_DEV_MARKER)
-	. $(VENV_ACTIVATE) && $(PYTHON) -m pip install -e .
+	. $(VENV_ACTIVATE) && $(PYTHON) -m pip install -e . && $(PYTHON) -m pip freeze --exclude $(APP_NAME) > requirements.txt
 	touch $(VENV_MARKER)
 
 .PHONY: venv-dev
 venv-dev: $(VENV_DEV_MARKER)
 
-$(VENV_DEV_MARKER): $(VENV_ACTIVATE) $(VENV_MARKER)
-	. $(VENV_ACTIVATE) && $(PYTHON) -m pip install -e .[dev]
+$(VENV_DEV_MARKER) requirements-dev.txt: $(VENV_ACTIVATE) $(VENV_MARKER)
+	. $(VENV_ACTIVATE) && $(PYTHON) -m pip install -e .[dev] && $(PYTHON) -m pip freeze --exclude $(APP_NAME) > requirements-dev.txt
 	touch $(VENV_DEV_MARKER)
-
-requirements.txt: pyproject.toml $(VENV_MARKER)
-	make clean
-	make venv
-	. $(VENV_ACTIVATE) && $(PYTHON) -m pip freeze --exclude $(APP_NAME) > $(@)
-
-requirements-dev.txt: pyproject.toml $(VENV_DEV_MARKER)
-	. $(VENV_ACTIVATE) && $(PYTHON) -m pip install -e .[dev]
-	. $(VENV_ACTIVATE) && $(PYTHON) -m pip freeze --exclude $(APP_NAME) > $(@)
 
 .PHONY: format
 format: $(VENV_DEV_MARKER)
@@ -125,8 +116,8 @@ container-image-base: requirements.txt
 	$(CONTAINER_CMD) build --load --target base -t bitmotec/$(APP_NAME)-base:latest -f container/containerfile .
 
 .PHONY: container-image-release
-container-image-release: container-image-base requirements.txt $(BIN)
-	$(CONTAINER_CMD) build --load --progress=plain --target release --build-arg BIN=$(BIN) -t bitmotec/$(APP_NAME):$(VERSION) -t bitmotec/$(APP_NAME):latest -f container/containerfile .
+container-image-release: container-image-base requirements.txt
+	$(CONTAINER_CMD) build --load --progress=plain --target release -t bitmotec/$(APP_NAME):$(VERSION) -t bitmotec/$(APP_NAME):latest -f container/containerfile .
 
 .PHONY: run-container-image-release
 run-container-image-release: container-image-release
