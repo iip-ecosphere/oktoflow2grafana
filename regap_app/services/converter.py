@@ -45,11 +45,11 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
         if submodel["idShort"] == "dashboardSpec":
             for submodel_element in submodel["submodelElements"]:
                 if submodel_element["idShort"] == "Rows":
-                    for collection in submodel_element["value"]:
+                    for collection in submodel_element.get("value", []):
                         row_uid = collection["idShort"]
                         rows[row_uid] = []
                 elif submodel_element["idShort"] == "Dashboard":
-                    for collection in submodel_element["value"]:
+                    for collection in submodel_element.get("value", []):
                         if collection["idShort"] == "title":
                             dashboard_title = collection.get("value", "ReGaPApp Dashboard")
                         elif collection["idShort"] == "uid":
@@ -59,7 +59,7 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                         elif collection["idShort"] == "panels":
                             for panel in collection.get("value", []):
                                 panel_config = {}
-                                for value in panel["value"]:
+                                for value in panel.get("value", []):
                                     id = value["idShort"]
                                     if id in (
                                         "title",
@@ -126,14 +126,14 @@ def create_datasources_from_oktoflow(asset_administration: UpdateDashboardReques
         if submodel["idShort"] == "dashboardSpec":
             for submodel_element in submodel["submodelElements"]:
                 if submodel_element["idShort"] == "Dashboard":
-                    for collection in submodel_element["value"]:
+                    for collection in submodel_element.get("value", []):
                         if collection["idShort"] == "db":
                             for db in collection.get("value", []):
                                 db_config = {
                                     "name": db["idShort"],
                                     "token": "not sent",
                                 }
-                                for value in db["value"]:
+                                for value in db.get("value", []):
                                     id = value["idShort"]
                                     if id in (
                                         "uid",
