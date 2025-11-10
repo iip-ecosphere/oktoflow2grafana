@@ -21,13 +21,15 @@ dependencies = [
     "yaml_config_parser @ git+https://github.com/averbeck/python-yaml-config-parser.git@dev"
 ]
 
-
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
-    "ruff",
-    "coverage",
-    "pandoc"
+  {include-group = "lint"},
+  {include-group = "test"},
+  {include-group = "docs"},
 ]
+lint = ["ruff"]
+test = ["coverage"]
+docs = ["pandoc"]
 
 [build-system]
 requires = [

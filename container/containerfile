@@ -2,10 +2,7 @@ ARG REGISTRY="docker.io/library"
 ARG BASE_IMAGE="python:3.13-slim"
 
 FROM ${REGISTRY}/${BASE_IMAGE} AS base
-
-ENV ARCH=x64
-ENV VIRTUAL_ENV=/app/venv
-ENV PATH="$VIRTUAL_ENV/bin:$PATH"
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
 
 WORKDIR /app
 
@@ -14,14 +11,11 @@ RUN set -ex \
       git \
     && rm -rf /var/cache/apt/archives /var/lib/apt/lists/*
 
-RUN set -ex \
-    && python3 -m venv $VIRTUAL_ENV
-
-COPY requirements.txt /app/
+COPY pyproject.toml /app/
+COPY uv.lock /app/
 
 RUN set -ex \
-    . $VIRTUAL_ENV/bin/activate && pip install -r requirements.txt \
-    && rm requirements.txt
+    uv sync --locked
 
 FROM base AS release
 
@@ -32,4 +26,4 @@ RUN set -ex \
 
 EXPOSE 8080
 
-CMD ["sh", "-c", ". $VIRTUAL_ENV/bin/activate && python -m regap_app"]
+CMD ["uv", "run", "python", "-m", "regap_app"]
