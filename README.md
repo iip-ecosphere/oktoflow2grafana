@@ -9,6 +9,21 @@ An application to automatically create and edit Grafana dashboards.
 * docker or podman with compose
 * git
 * GNU make
+* uv
+
+Example for installation:
+```
+sudo apt update && sudo apt install git make docker.io docker-buildx docker-compose-v2
+
+wget -qO- https://astral.sh/uv/install.sh | sh
+```
+
+Example for container runtime permissions:
+```
+sudo usermod -a -G docker $USER
+```
+
+Reboot the system if necessary.
 
 ### Info
 InfluxDB login:
