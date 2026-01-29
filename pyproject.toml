@@ -17,7 +17,7 @@ dynamic = ["version"]
 dependencies = [
     "aiohttp",
     "fastapi[standard]",
-    "grafana-foundation-sdk==1753977659!11.6.0",
+    "grafana-foundation-sdk==1759917919!11.6.0",
     "yaml_config_parser @ git+https://github.com/averbeck/python-yaml-config-parser.git@dev"
 ]
 
