@@ -1,341 +1,463 @@
 {
-  "assetAdministrationShells" : [ {
-    "modelType" : "AssetAdministrationShell",
-    "assetInformation" : null,
-    "submodels" : [ {
-      "keys" : [ {
-        "type" : "Submodel",
-        "value" : "dashboardSpec"
-      } ],
-      "type" : "ModelReference"
-    } ],
-    "id" : "TestApplication",
-    "idShort" : "TestApplication"
-  } ],
-  "submodels" : [ {
-    "modelType" : "Submodel",
-    "kind" : "Instance",
-    "id" : "dashboardSpec",
-    "idShort" : "dashboardSpec",
-    "submodelElements" : [ {
-      "modelType" : "SubmodelElementCollection",
-      "idShort" : "database",
-      "value" : [ {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "buckets",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "myBucket",
-          "valueType" : "xs:string",
-          "idShort" : "bucket_01"
-        } ]
-      } ]
-    }, {
-      "modelType" : "SubmodelElementCollection",
-      "idShort" : "data",
-      "value" : [ {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "timestamp",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "timestamp",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field name"
-          } ],
-          "idShort" : "name"
-        }, {
-          "modelType" : "Property",
-          "value" : "ms",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field unit, if possible with (ECLASS) semantic id"
-          } ],
-          "idShort" : "unit"
-        }, {
-          "modelType" : "Property",
-          "value" : "long",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field type, as agreed between us"
-          } ],
-          "idShort" : "type"
-        } ]
-      }, {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "volts",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "volts",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field name"
-          } ],
-          "idShort" : "name"
-        }, {
-          "modelType" : "Property",
-          "value" : "V",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field unit, if possible with (ECLASS) semantic id"
-          } ],
-          "idShort" : "unit"
-        }, {
-          "modelType" : "Property",
-          "value" : "double",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field type, as agreed between us"
-          } ],
-          "idShort" : "type"
-        } ]
-      }, {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "effective_energy",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "effective energy",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field name"
-          } ],
-          "idShort" : "name"
-        }, {
-          "modelType" : "Property",
-          "value" : "A",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field unit, if possible with (ECLASS) semantic id"
-          } ],
-          "idShort" : "unit"
-        }, {
-          "modelType" : "Property",
-          "value" : "double",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field type, as agreed between us"
-          } ],
-          "idShort" : "type"
-        } ]
-      }, {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "pressure",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "pressure",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field name"
-          } ],
-          "idShort" : "name"
-        }, {
-          "modelType" : "Property",
-          "value" : "psi",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field unit, if possible with (ECLASS) semantic id"
-          } ],
-          "idShort" : "unit"
-        }, {
-          "modelType" : "Property",
-          "value" : "double",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "field type, as agreed between us"
-          } ],
-          "idShort" : "type"
-        } ]
-      } ]
-    }, {
-      "modelType" : "SubmodelElementCollection",
-      "idShort" : "blocks",
-      "value" : [ {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "logo",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "10",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired horizontal position in pixel"
-          } ],
-          "idShort" : "xPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "10",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired vertical position in pixel"
-          } ],
-          "idShort" : "yPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "100",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired width in pixel"
-          } ],
-          "idShort" : "width"
-        }, {
-          "modelType" : "Property",
-          "value" : "50",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired height in pixel"
-          } ],
-          "idShort" : "height"
-        }, {
-          "modelType" : "Property",
-          "value" : "topLeft",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "relative position on dashboard"
-          } ],
-          "idShort" : "relPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "base64-oktoflow logo",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "optional, base64 encoded image data"
-          } ],
-          "idShort" : "img"
-        } ]
-      }, {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "customer_logo",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "10",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired horizontal position in pixel"
-          } ],
-          "idShort" : "xPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "10",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired vertical position in pixel"
-          } ],
-          "idShort" : "yPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "100",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired width in pixel"
-          } ],
-          "idShort" : "width"
-        }, {
-          "modelType" : "Property",
-          "value" : "50",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired height in pixel"
-          } ],
-          "idShort" : "height"
-        }, {
-          "modelType" : "Property",
-          "value" : "topLeft",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "relative position on dashboard"
-          } ],
-          "idShort" : "relPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "base64-customer logo",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "optional, base64 encoded image data"
-          } ],
-          "idShort" : "img"
-        } ]
-      }, {
-        "modelType" : "SubmodelElementCollection",
-        "idShort" : "title",
-        "value" : [ {
-          "modelType" : "Property",
-          "value" : "10",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired horizontal position in pixel"
-          } ],
-          "idShort" : "xPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "10",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired vertical position in pixel"
-          } ],
-          "idShort" : "yPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "100",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired width in pixel"
-          } ],
-          "idShort" : "width"
-        }, {
-          "modelType" : "Property",
-          "value" : "50",
-          "valueType" : "xs:int",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "desired height in pixel"
-          } ],
-          "idShort" : "height"
-        }, {
-          "modelType" : "Property",
-          "value" : "topLeft",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "relative position on dashboard"
-          } ],
-          "idShort" : "relPos"
-        }, {
-          "modelType" : "Property",
-          "value" : "My nice dashboard",
-          "valueType" : "xs:string",
-          "description" : [ {
-            "language" : "eN",
-            "text" : "title caption"
-          } ],
-          "idShort" : "caption"
-        } ]
-      } ]
-    } ]
-  } ]
+    "assetAdministrationShells": [
+        {
+            "modelType": "AssetAdministrationShell",
+            "assetInformation": null,
+            "submodels": [
+                {
+                    "keys": [
+                        {
+                            "type": "Submodel",
+                            "value": "dashboardSpec"
+                        }
+                    ],
+                    "type": "ModelReference"
+                }
+            ],
+            "id": "TestApplication",
+            "idShort": "TestApplication"
+        }
+    ],
+    "submodels": [
+        {
+            "modelType": "Submodel",
+            "kind": "Instance",
+            "id": "dashboardSpec",
+            "idShort": "dashboardSpec",
+            "submodelElements": [
+                {
+                    "modelType": "SubmodelElementCollection",
+                    "idShort": "database",
+                    "value": [
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "buckets",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "myBucket",
+                                    "valueType": "xs:string",
+                                    "idShort": "bucket_01"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "modelType": "SubmodelElementCollection",
+                    "idShort": "data",
+                    "value": [
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "timestamp",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "timestamp",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "idShort": "name"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "ms",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "idShort": "unit"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "long",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "idShort": "type"
+                                }
+                            ]
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "volts",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "volts",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "idShort": "name"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "V",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "idShort": "unit"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "double",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "idShort": "type"
+                                }
+                            ]
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "effective_energy",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "effective energy",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "idShort": "name"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "A",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "idShort": "unit"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "double",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "idShort": "type"
+                                }
+                            ]
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "pressure",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "pressure",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field name"
+                                        }
+                                    ],
+                                    "idShort": "name"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "psi",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field unit, if possible with (ECLASS) semantic id"
+                                        }
+                                    ],
+                                    "idShort": "unit"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "double",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "field type, as agreed between us"
+                                        }
+                                    ],
+                                    "idShort": "type"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "modelType": "SubmodelElementCollection",
+                    "idShort": "blocks",
+                    "value": [
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "logo",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "10",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired horizontal position in pixel"
+                                        }
+                                    ],
+                                    "idShort": "xPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "10",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired vertical position in pixel"
+                                        }
+                                    ],
+                                    "idShort": "yPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "100",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired width in pixel"
+                                        }
+                                    ],
+                                    "idShort": "width"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "50",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired height in pixel"
+                                        }
+                                    ],
+                                    "idShort": "height"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "topLeft",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "relative position on dashboard"
+                                        }
+                                    ],
+                                    "idShort": "relPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "base64-oktoflow logo",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "optional, base64 encoded image data"
+                                        }
+                                    ],
+                                    "idShort": "img"
+                                }
+                            ]
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "customer_logo",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "10",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired horizontal position in pixel"
+                                        }
+                                    ],
+                                    "idShort": "xPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "10",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired vertical position in pixel"
+                                        }
+                                    ],
+                                    "idShort": "yPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "100",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired width in pixel"
+                                        }
+                                    ],
+                                    "idShort": "width"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "50",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired height in pixel"
+                                        }
+                                    ],
+                                    "idShort": "height"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "topLeft",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "relative position on dashboard"
+                                        }
+                                    ],
+                                    "idShort": "relPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "base64-customer logo",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "optional, base64 encoded image data"
+                                        }
+                                    ],
+                                    "idShort": "img"
+                                }
+                            ]
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "title",
+                            "value": [
+                                {
+                                    "modelType": "Property",
+                                    "value": "10",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired horizontal position in pixel"
+                                        }
+                                    ],
+                                    "idShort": "xPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "10",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired vertical position in pixel"
+                                        }
+                                    ],
+                                    "idShort": "yPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "100",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired width in pixel"
+                                        }
+                                    ],
+                                    "idShort": "width"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "50",
+                                    "valueType": "xs:int",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "desired height in pixel"
+                                        }
+                                    ],
+                                    "idShort": "height"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "topLeft",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "relative position on dashboard"
+                                        }
+                                    ],
+                                    "idShort": "relPos"
+                                },
+                                {
+                                    "modelType": "Property",
+                                    "value": "My nice dashboard",
+                                    "valueType": "xs:string",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "title caption"
+                                        }
+                                    ],
+                                    "idShort": "caption"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
 }

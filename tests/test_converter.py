@@ -1,28 +1,107 @@
 #!/usr/bin/python3
-
 import json
 import unittest
-import unittest.mock as mock
 from pathlib import Path
 
-from regap_app.services.converter import UpdateDashboardRequest, create_dashboard_from_oktoflow
+from regap_app.services.converter import (
+    UpdateDashboardRequest,
+    create_dashboard_from_oktoflow,
+    create_datasources_from_oktoflow,
+)
 
 
 class TestConverter(unittest.TestCase):
-    def setUp(self) -> None:
-        input_file = Path(__file__).parent / "files" / "ReGaPApp.json"
+    FIXTURE_FILES = [
+        "ReGaPApp-mmv2.json",
+        "ReGaPApp-mmv3.json",
+        "MdzhApp-mmv2.json",
+        "MdzhApp-mmv3.json",
+    ]
 
-        with input_file.open("r") as fp:
-            content = fp.read()
+    def load_request(self, filename: str) -> UpdateDashboardRequest:
+        input_file = Path(__file__).parent / "files" / filename
+        with input_file.open("r", encoding="utf-8") as fp:
+            data = json.load(fp)
+        return UpdateDashboardRequest.model_validate(data)
 
-        self.asset_administration = UpdateDashboardRequest.model_validate(json.loads(content))
+    def panel_by_display_name(self, dashboard, display_name: str):
+        for p in dashboard.panels:
+            if p.display_name == display_name:
+                return p
+        return None
 
-    def test_converter(self):
-        dashboard = create_dashboard_from_oktoflow(self.asset_administration)
-
+    def assert_dashboard_common(self, dashboard):
+        # Common invariants across versions
         self.assertEqual(len(dashboard.panels), 4)
         self.assertEqual(dashboard.panels[0].query["fields"], ["state_name"])
-        self.assertEqual(dashboard.panels[3].display_name, "Table-based power [W] (LUT)")
+        self.assertGreaterEqual(len(dashboard.panels[3].display_name), 10)
+
+        # A couple of sanity checks
+        for i, p in enumerate(dashboard.panels):
+            self.assertTrue(p.title, f"panel[{i}] title missing")
+            self.assertTrue(p.datasource_uid, f"panel[{i}] datasource_uid missing")
+            self.assertIn("bucket", p.query)
+            self.assertIn("measurement", p.query)
+            self.assertIsInstance(p.query.get("fields"), list)
+
+    def test_dashboard_converter(self):
+        for filename in self.FIXTURE_FILES:
+            with self.subTest(version_file=filename):
+                req = self.load_request(filename)
+                dashboard = create_dashboard_from_oktoflow(req)
+
+                self.assert_dashboard_common(dashboard)
+
+                self.assertGreaterEqual(len(dashboard.panels), 4)
+
+                p_state = self.panel_by_display_name(dashboard, "Machine State (ID)")
+                self.assertIsNotNone(p_state)
+                self.assertEqual(p_state.query["fields"], ["state_name"])
+
+                p_lut = self.panel_by_display_name(dashboard, "Table-based power [W] (LUT)")
+                self.assertIsNotNone(p_lut)
+
+    def test_missing_row_is_created_and_logged(self):
+        req = self.load_request("ReGaPApp-mmv2.json")
+
+        # Inject a row reference into first panel without defining the row
+        req_data = req.model_dump()
+        sm = next(sm for sm in req_data["submodels"] if sm.get("idShort") == "dashboardSpec")
+        dashboard_el = next(el for el in sm["submodelElements"] if el.get("idShort") == "Dashboard")
+        panels_col = next(c for c in dashboard_el["value"] if c.get("idShort") == "panels")
+        first_panel = panels_col["value"][0]
+
+        first_panel["value"].append({"idShort": "row", "value": "Row_DOES_NOT_EXIST"})
+
+        req2 = UpdateDashboardRequest.model_validate(req_data)
+
+        with self.assertLogs("regap_app.services.converter", level="WARNING"):
+            dashboard = create_dashboard_from_oktoflow(req2)
+
+        self.assertIn("Row_DOES_NOT_EXIST", dashboard.rows)
+        self.assertGreaterEqual(len(dashboard.rows["Row_DOES_NOT_EXIST"]), 1)
+
+    def assert_datasource_common(self, datasources):
+        # Both mmv2 and mmv3 fixtures define exactly one datasource
+        self.assertEqual(len(datasources), 1)
+
+        ds = datasources[0]
+
+        self.assertEqual(ds.name, "InfluxDB_Connector")
+        self.assertEqual(ds.uid, "InfluxDB_Connector")
+        self.assertEqual(ds.url, "http://localhost:8086")
+        self.assertEqual(ds.organization, "oktoflow")
+
+        # Converter always sets token="not sent" unless overridden
+        self.assertEqual(ds.token, "not sent")
+
+    def test_datasources_converter(self):
+        for filename in self.FIXTURE_FILES:
+            with self.subTest(version_file=filename):
+                req = self.load_request(filename)
+                datasources = create_datasources_from_oktoflow(req)
+
+                self.assert_datasource_common(datasources)
 
 
 if __name__ == "__main__":

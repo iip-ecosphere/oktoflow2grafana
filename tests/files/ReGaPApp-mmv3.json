@@ -1,0 +1,639 @@
+{
+    "assetAdministrationShells": [
+        {
+            "modelType": "AssetAdministrationShell",
+            "assetInformation": null,
+            "submodels": [
+                {
+                    "keys": [
+                        {
+                            "type": "Submodel",
+                            "value": "dashboardSpec"
+                        }
+                    ],
+                    "type": "ModelReference"
+                }
+            ],
+            "id": "TestApplication",
+            "idShort": "TestApplication"
+        }
+    ],
+    "submodels": [
+        {
+            "modelType": "Submodel",
+            "kind": "Instance",
+            "id": "dashboardSpec",
+            "idShort": "dashboardSpec",
+            "submodelElements": [
+                {
+                    "modelType": "Property",
+                    "value": "v 0.7.1(202510070731)",
+                    "valueType": "xs:string",
+                    "description": [
+                        {
+                            "language": "eN",
+                            "text": "oktoflow version"
+                        }
+                    ],
+                    "idShort": "oktoVersion"
+                },
+                {
+                    "modelType": "Property",
+                    "value": "ReGaP app",
+                    "valueType": "xs:string",
+                    "description": [
+                        {
+                            "language": "eN",
+                            "text": "application name"
+                        }
+                    ],
+                    "idShort": "name"
+                },
+                {
+                    "modelType": "Property",
+                    "value": "ReGaPApp",
+                    "valueType": "xs:string",
+                    "description": [
+                        {
+                            "language": "eN",
+                            "text": "application id"
+                        }
+                    ],
+                    "idShort": "id"
+                },
+                {
+                    "modelType": "Property",
+                    "value": "0.1.0-SNAPSHOT",
+                    "valueType": "xs:string",
+                    "description": [
+                        {
+                            "language": "eN",
+                            "text": "application version"
+                        }
+                    ],
+                    "idShort": "version"
+                },
+                {
+                    "modelType": "Property",
+                    "value": "v3",
+                    "valueType": "xs:string",
+                    "description": [
+                        {
+                            "language": "eN",
+                            "text": "AAS metamodel version"
+                        }
+                    ],
+                    "idShort": "aasMetamodelVersion"
+                },
+                {
+                    "modelType": "SubmodelElementCollection",
+                    "idShort": "Rows"
+                },
+                {
+                    "modelType": "SubmodelElementCollection",
+                    "idShort": "Dashboard",
+                    "value": [
+                        {
+                            "modelType": "Property",
+                            "value": "ReGaP app",
+                            "valueType": "xs:string",
+                            "description": [
+                                {
+                                    "language": "eN",
+                                    "text": "application name"
+                                }
+                            ],
+                            "idShort": "title"
+                        },
+                        {
+                            "modelType": "Property",
+                            "value": "ReGaPApp",
+                            "valueType": "xs:string",
+                            "description": [
+                                {
+                                    "language": "eN",
+                                    "text": "application UID"
+                                }
+                            ],
+                            "idShort": "uid"
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "tags"
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "panels",
+                            "value": [
+                                {
+                                    "modelType": "SubmodelElementCollection",
+                                    "idShort": "state_name",
+                                    "value": [
+                                        {
+                                            "modelType": "Property",
+                                            "value": "state_name",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel title"
+                                                }
+                                            ],
+                                            "idShort": "title"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "none",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel unit"
+                                                }
+                                            ],
+                                            "idShort": "unit"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "InfluxDB_Connector",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Unique identifier for InfluxDB in db section"
+                                                }
+                                            ],
+                                            "idShort": "datasource_uid"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "regap_data",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB bucket"
+                                                }
+                                            ],
+                                            "idShort": "bucket"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "energy_predictions",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB measurement"
+                                                }
+                                            ],
+                                            "idShort": "measurement"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "state_name",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB fields in measurement"
+                                                }
+                                            ],
+                                            "idShort": "fields"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "timeseries",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel type"
+                                                }
+                                            ],
+                                            "idShort": "panel_type"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "0 OFF, 1 E_STOP, 2 STANDBY, 3 READY, 4 SETUP, 5 PROCESSING",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel description"
+                                                }
+                                            ],
+                                            "idShort": "description"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Machine State (ID)",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel display name"
+                                                }
+                                            ],
+                                            "idShort": "displayName"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "modelType": "SubmodelElementCollection",
+                                    "idShort": "Power_MainSupply",
+                                    "value": [
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Power_MainSupply",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel title"
+                                                }
+                                            ],
+                                            "idShort": "title"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "watt",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel unit"
+                                                }
+                                            ],
+                                            "idShort": "unit"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "InfluxDB_Connector",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Unique identifier for InfluxDB in db section"
+                                                }
+                                            ],
+                                            "idShort": "datasource_uid"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "regap_data",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB bucket"
+                                                }
+                                            ],
+                                            "idShort": "bucket"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "energy_predictions",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB measurement"
+                                                }
+                                            ],
+                                            "idShort": "measurement"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Power_MainSupply",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB fields in measurement"
+                                                }
+                                            ],
+                                            "idShort": "fields"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "timeseries",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel type"
+                                                }
+                                            ],
+                                            "idShort": "panel_type"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Measured main supply power [W]",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel description"
+                                                }
+                                            ],
+                                            "idShort": "description"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Measured Power",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel display name"
+                                                }
+                                            ],
+                                            "idShort": "displayName"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "modelType": "SubmodelElementCollection",
+                                    "idShort": "predicted_power",
+                                    "value": [
+                                        {
+                                            "modelType": "Property",
+                                            "value": "predicted_power",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel title"
+                                                }
+                                            ],
+                                            "idShort": "title"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "watt",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel unit"
+                                                }
+                                            ],
+                                            "idShort": "unit"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "InfluxDB_Connector",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Unique identifier for InfluxDB in db section"
+                                                }
+                                            ],
+                                            "idShort": "datasource_uid"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "regap_data",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB bucket"
+                                                }
+                                            ],
+                                            "idShort": "bucket"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "energy_predictions",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB measurement"
+                                                }
+                                            ],
+                                            "idShort": "measurement"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "predicted_power",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB fields in measurement"
+                                                }
+                                            ],
+                                            "idShort": "fields"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "timeseries",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel type"
+                                                }
+                                            ],
+                                            "idShort": "panel_type"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Predicted power [W]",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel description"
+                                                }
+                                            ],
+                                            "idShort": "description"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Predicted Power (AI)",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel display name"
+                                                }
+                                            ],
+                                            "idShort": "displayName"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "modelType": "SubmodelElementCollection",
+                                    "idShort": "power_table_w",
+                                    "value": [
+                                        {
+                                            "modelType": "Property",
+                                            "value": "power_table_w",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel title"
+                                                }
+                                            ],
+                                            "idShort": "title"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "watt",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel unit"
+                                                }
+                                            ],
+                                            "idShort": "unit"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "InfluxDB_Connector",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Unique identifier for InfluxDB in db section"
+                                                }
+                                            ],
+                                            "idShort": "datasource_uid"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "regap_data",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB bucket"
+                                                }
+                                            ],
+                                            "idShort": "bucket"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "energy_predictions",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB measurement"
+                                                }
+                                            ],
+                                            "idShort": "measurement"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "power_table_w",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB fields in measurement"
+                                                }
+                                            ],
+                                            "idShort": "fields"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "timeseries",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel type"
+                                                }
+                                            ],
+                                            "idShort": "panel_type"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Table-based power [W] for non-processing states",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel description"
+                                                }
+                                            ],
+                                            "idShort": "description"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "Table-based power [W] (LUT)",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Panel display name"
+                                                }
+                                            ],
+                                            "idShort": "displayName"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "modelType": "SubmodelElementCollection",
+                            "idShort": "db",
+                            "value": [
+                                {
+                                    "modelType": "SubmodelElementCollection",
+                                    "idShort": "InfluxDB_Connector",
+                                    "value": [
+                                        {
+                                            "modelType": "Property",
+                                            "value": "InfluxDB_Connector",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB uid"
+                                                }
+                                            ],
+                                            "idShort": "uid"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "http://localhost:8086",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB URL"
+                                                }
+                                            ],
+                                            "idShort": "url"
+                                        },
+                                        {
+                                            "modelType": "Property",
+                                            "value": "oktoflow",
+                                            "valueType": "xs:string",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "InfluxDB organization"
+                                                }
+                                            ],
+                                            "idShort": "organization"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
