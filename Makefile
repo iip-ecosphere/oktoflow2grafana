@@ -1,4 +1,3 @@
-PYTHON ?= python3
 CONTAINER_CMD ?= docker
 
 APP_NAME := regap-app
@@ -28,7 +27,6 @@ clean-pyc:
 
 .PHONY: clean
 clean: clean-pyc
-	uv remove
 	rm -rf .venv
 
 .PHONY: clean-full
@@ -115,6 +113,9 @@ container-image-base: uv.lock
 .PHONY: container-image-release
 container-image-release: container-image-base uv.lock
 	$(CONTAINER_CMD) build --load --progress=plain --target release -t bitmotec/$(APP_NAME):$(VERSION) -t bitmotec/$(APP_NAME):latest -f container/containerfile .
+
+.PHONY: rebuild-image
+rebuild-image: container-image-release
 
 .PHONY: run-container-image-release
 run-container-image-release: container-image-release
