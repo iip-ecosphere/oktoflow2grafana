@@ -134,6 +134,9 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                         panel_config["fields"] = []
                                     elif isinstance(fields, list):
                                         panel_config["fields"] = fields
+                                    elif "," in fields:
+                                        # Workaround for AAS-JSON string output
+                                        panel_config["fields"] = fields.split(",")
                                     else:
                                         panel_config["fields"] = [fields]
 
@@ -175,6 +178,10 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                     panel_config,
                                 )
                                 continue
+
+                            # Ensure display name:
+                            if not panel_config["displayName"]:
+                                panel_config["displayName"] = panel_config["title"]
 
                             # Build the Panel object
                             panel_obj = Panel(

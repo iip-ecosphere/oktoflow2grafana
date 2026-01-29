@@ -67,7 +67,7 @@
                     "dataSpecification": [],
                     "embeddedDataSpecifications": [],
                     "kind": "Instance",
-                    "value": "v 0.7.1(202511241150)",
+                    "value": "v 0.7.1(202512110736)",
                     "valueType": "string",
                     "idShort": "oktoVersion",
                     "description": [
@@ -202,7 +202,112 @@
                     "dataSpecification": [],
                     "embeddedDataSpecifications": [],
                     "kind": "Instance",
-                    "value": [],
+                    "value": [
+                        {
+                            "modelType": {
+                                "name": "SubmodelElementCollection"
+                            },
+                            "dataSpecification": [],
+                            "embeddedDataSpecifications": [],
+                            "kind": "Instance",
+                            "value": [
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "row_0",
+                                    "valueType": "string",
+                                    "idShort": "id",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "Unique id of display row"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "row_0",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "Main Row",
+                                    "valueType": "string",
+                                    "idShort": "name",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "Name of display row"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "row_0",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "modelType": {
+                                        "name": "Property"
+                                    },
+                                    "dataSpecification": [],
+                                    "embeddedDataSpecifications": [],
+                                    "kind": "Instance",
+                                    "value": "",
+                                    "valueType": "string",
+                                    "idShort": "displayName",
+                                    "description": [
+                                        {
+                                            "language": "eN",
+                                            "text": "Display name of display row"
+                                        }
+                                    ],
+                                    "parent": {
+                                        "keys": [
+                                            {
+                                                "type": "SubmodelElementCollection",
+                                                "local": true,
+                                                "value": "row_0",
+                                                "idType": "IdShort"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "ordered": false,
+                            "allowDuplicates": false,
+                            "idShort": "row_0",
+                            "parent": {
+                                "keys": [
+                                    {
+                                        "type": "SubmodelElementCollection",
+                                        "local": true,
+                                        "value": "Rows",
+                                        "idType": "IdShort"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
                     "ordered": false,
                     "allowDuplicates": false,
                     "idShort": "Rows",
@@ -324,7 +429,7 @@
                                             "dataSpecification": [],
                                             "embeddedDataSpecifications": [],
                                             "kind": "Instance",
-                                            "value": "state_name",
+                                            "value": "Machine States",
                                             "valueType": "string",
                                             "idShort": "title",
                                             "description": [
@@ -338,7 +443,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -365,7 +470,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -392,7 +497,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -419,7 +524,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -446,7 +551,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -473,7 +578,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -500,7 +605,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -513,7 +618,7 @@
                                             "dataSpecification": [],
                                             "embeddedDataSpecifications": [],
                                             "kind": "Instance",
-                                            "value": "0 OFF, 1 E_STOP, 2 STANDBY, 3 READY, 4 SETUP, 5 PROCESSING",
+                                            "value": "",
                                             "valueType": "string",
                                             "idShort": "description",
                                             "description": [
@@ -527,7 +632,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -540,7 +645,7 @@
                                             "dataSpecification": [],
                                             "embeddedDataSpecifications": [],
                                             "kind": "Instance",
-                                            "value": "Machine State (ID)",
+                                            "value": "",
                                             "valueType": "string",
                                             "idShort": "displayName",
                                             "description": [
@@ -554,7 +659,34 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "state_name",
+                                                        "value": "Machine_States",
+                                                        "idType": "IdShort"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "modelType": {
+                                                "name": "Property"
+                                            },
+                                            "dataSpecification": [],
+                                            "embeddedDataSpecifications": [],
+                                            "kind": "Instance",
+                                            "value": "row_0",
+                                            "valueType": "string",
+                                            "idShort": "row",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Display row id pointing to rows section"
+                                                }
+                                            ],
+                                            "parent": {
+                                                "keys": [
+                                                    {
+                                                        "type": "SubmodelElementCollection",
+                                                        "local": true,
+                                                        "value": "Machine_States",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -563,7 +695,7 @@
                                     ],
                                     "ordered": false,
                                     "allowDuplicates": false,
-                                    "idShort": "state_name",
+                                    "idShort": "Machine_States",
                                     "parent": {
                                         "keys": [
                                             {
@@ -590,7 +722,7 @@
                                             "dataSpecification": [],
                                             "embeddedDataSpecifications": [],
                                             "kind": "Instance",
-                                            "value": "Power_MainSupply",
+                                            "value": "Energy comparison",
                                             "valueType": "string",
                                             "idShort": "title",
                                             "description": [
@@ -604,7 +736,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -631,7 +763,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -658,7 +790,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -685,7 +817,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -712,7 +844,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -725,7 +857,7 @@
                                             "dataSpecification": [],
                                             "embeddedDataSpecifications": [],
                                             "kind": "Instance",
-                                            "value": "Power_MainSupply",
+                                            "value": "Power_MainSupply,predicted_power,power_table_w",
                                             "valueType": "string",
                                             "idShort": "fields",
                                             "description": [
@@ -739,7 +871,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -766,7 +898,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -779,7 +911,7 @@
                                             "dataSpecification": [],
                                             "embeddedDataSpecifications": [],
                                             "kind": "Instance",
-                                            "value": "Measured main supply power",
+                                            "value": "",
                                             "valueType": "string",
                                             "idShort": "description",
                                             "description": [
@@ -793,7 +925,7 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -806,7 +938,7 @@
                                             "dataSpecification": [],
                                             "embeddedDataSpecifications": [],
                                             "kind": "Instance",
-                                            "value": "Measured Power",
+                                            "value": "",
                                             "valueType": "string",
                                             "idShort": "displayName",
                                             "description": [
@@ -820,7 +952,34 @@
                                                     {
                                                         "type": "SubmodelElementCollection",
                                                         "local": true,
-                                                        "value": "Power_MainSupply",
+                                                        "value": "Energy_comparison",
+                                                        "idType": "IdShort"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "modelType": {
+                                                "name": "Property"
+                                            },
+                                            "dataSpecification": [],
+                                            "embeddedDataSpecifications": [],
+                                            "kind": "Instance",
+                                            "value": "row_0",
+                                            "valueType": "string",
+                                            "idShort": "row",
+                                            "description": [
+                                                {
+                                                    "language": "eN",
+                                                    "text": "Display row id pointing to rows section"
+                                                }
+                                            ],
+                                            "parent": {
+                                                "keys": [
+                                                    {
+                                                        "type": "SubmodelElementCollection",
+                                                        "local": true,
+                                                        "value": "Energy_comparison",
                                                         "idType": "IdShort"
                                                     }
                                                 ]
@@ -829,539 +988,7 @@
                                     ],
                                     "ordered": false,
                                     "allowDuplicates": false,
-                                    "idShort": "Power_MainSupply",
-                                    "parent": {
-                                        "keys": [
-                                            {
-                                                "type": "SubmodelElementCollection",
-                                                "local": true,
-                                                "value": "panels",
-                                                "idType": "IdShort"
-                                            }
-                                        ]
-                                    }
-                                },
-                                {
-                                    "modelType": {
-                                        "name": "SubmodelElementCollection"
-                                    },
-                                    "dataSpecification": [],
-                                    "embeddedDataSpecifications": [],
-                                    "kind": "Instance",
-                                    "value": [
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "predicted_power",
-                                            "valueType": "string",
-                                            "idShort": "title",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel title"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "watt",
-                                            "valueType": "string",
-                                            "idShort": "unit",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel unit"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "InfluxDB_Connector",
-                                            "valueType": "string",
-                                            "idShort": "datasource_uid",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Unique identifier for InfluxDB in db section"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "regap_data",
-                                            "valueType": "string",
-                                            "idShort": "bucket",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "InfluxDB bucket"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "energy_predictions",
-                                            "valueType": "string",
-                                            "idShort": "measurement",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "InfluxDB measurement"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "predicted_power",
-                                            "valueType": "string",
-                                            "idShort": "fields",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "InfluxDB fields in measurement"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "timeseries",
-                                            "valueType": "string",
-                                            "idShort": "panel_type",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel type"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "Predicted power",
-                                            "valueType": "string",
-                                            "idShort": "description",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel description"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "Predicted Power (AI)",
-                                            "valueType": "string",
-                                            "idShort": "displayName",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel display name"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "predicted_power",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        }
-                                    ],
-                                    "ordered": false,
-                                    "allowDuplicates": false,
-                                    "idShort": "predicted_power",
-                                    "parent": {
-                                        "keys": [
-                                            {
-                                                "type": "SubmodelElementCollection",
-                                                "local": true,
-                                                "value": "panels",
-                                                "idType": "IdShort"
-                                            }
-                                        ]
-                                    }
-                                },
-                                {
-                                    "modelType": {
-                                        "name": "SubmodelElementCollection"
-                                    },
-                                    "dataSpecification": [],
-                                    "embeddedDataSpecifications": [],
-                                    "kind": "Instance",
-                                    "value": [
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "power_table_w",
-                                            "valueType": "string",
-                                            "idShort": "title",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel title"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "watt",
-                                            "valueType": "string",
-                                            "idShort": "unit",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel unit"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "InfluxDB_Connector",
-                                            "valueType": "string",
-                                            "idShort": "datasource_uid",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Unique identifier for InfluxDB in db section"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "regap_data",
-                                            "valueType": "string",
-                                            "idShort": "bucket",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "InfluxDB bucket"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "energy_predictions",
-                                            "valueType": "string",
-                                            "idShort": "measurement",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "InfluxDB measurement"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "power_table_w",
-                                            "valueType": "string",
-                                            "idShort": "fields",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "InfluxDB fields in measurement"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "timeseries",
-                                            "valueType": "string",
-                                            "idShort": "panel_type",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel type"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "Table-based power [W] for non-processing states",
-                                            "valueType": "string",
-                                            "idShort": "description",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel description"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        {
-                                            "modelType": {
-                                                "name": "Property"
-                                            },
-                                            "dataSpecification": [],
-                                            "embeddedDataSpecifications": [],
-                                            "kind": "Instance",
-                                            "value": "Table-based power [W] (LUT)",
-                                            "valueType": "string",
-                                            "idShort": "displayName",
-                                            "description": [
-                                                {
-                                                    "language": "eN",
-                                                    "text": "Panel display name"
-                                                }
-                                            ],
-                                            "parent": {
-                                                "keys": [
-                                                    {
-                                                        "type": "SubmodelElementCollection",
-                                                        "local": true,
-                                                        "value": "power_table_w",
-                                                        "idType": "IdShort"
-                                                    }
-                                                ]
-                                            }
-                                        }
-                                    ],
-                                    "ordered": false,
-                                    "allowDuplicates": false,
-                                    "idShort": "power_table_w",
+                                    "idShort": "Energy_comparison",
                                     "parent": {
                                         "keys": [
                                             {

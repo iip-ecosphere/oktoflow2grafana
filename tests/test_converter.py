@@ -2,6 +2,7 @@
 import json
 import unittest
 from pathlib import Path
+from typing import Optional
 
 from regap_app.services.converter import (
     UpdateDashboardRequest,
@@ -24,17 +25,26 @@ class TestConverter(unittest.TestCase):
             data = json.load(fp)
         return UpdateDashboardRequest.model_validate(data)
 
-    def panel_by_display_name(self, dashboard, display_name: str):
-        for p in dashboard.panels:
-            if p.display_name == display_name:
-                return p
+    def panel_by_display_name(self, dashboard, display_name: str, row_name: Optional[str] = None):
+        if row_name is None:
+            for p in dashboard.panels:
+                if p.display_name == display_name:
+                    return p
+        else:
+            for p in dashboard.rows[row_name]:
+                if p.display_name == display_name:
+                    return p
         return None
 
     def assert_dashboard_common(self, dashboard):
         # Common invariants across versions
-        self.assertEqual(len(dashboard.panels), 4)
-        self.assertEqual(dashboard.panels[0].query["fields"], ["state_name"])
-        self.assertGreaterEqual(len(dashboard.panels[3].display_name), 10)
+        self.assertEqual(len(dashboard.rows), 1)
+        self.assertEqual(len(dashboard.panels), 0)
+        self.assertIn("row_0", dashboard.rows)
+        panels = dashboard.rows["row_0"]
+        self.assertEqual(len(panels), 2)
+        self.assertEqual(panels[0].query["fields"], ["state_name"])
+        self.assertGreaterEqual(len(panels[1].query["fields"]), 3)
 
         # A couple of sanity checks
         for i, p in enumerate(dashboard.panels):
@@ -52,14 +62,12 @@ class TestConverter(unittest.TestCase):
 
                 self.assert_dashboard_common(dashboard)
 
-                self.assertGreaterEqual(len(dashboard.panels), 4)
+                panel_state = self.panel_by_display_name(dashboard, "Machine States", row_name="row_0")
+                self.assertIsNotNone(panel_state)
+                self.assertEqual(panel_state.query["fields"], ["state_name"])
 
-                p_state = self.panel_by_display_name(dashboard, "Machine State (ID)")
-                self.assertIsNotNone(p_state)
-                self.assertEqual(p_state.query["fields"], ["state_name"])
-
-                p_lut = self.panel_by_display_name(dashboard, "Table-based power [W] (LUT)")
-                self.assertIsNotNone(p_lut)
+                panel_energy = self.panel_by_display_name(dashboard, "Energy comparison", row_name="row_0")
+                self.assertIsNotNone(panel_energy)
 
     def test_missing_row_is_created_and_logged(self):
         req = self.load_request("ReGaPApp-mmv2.json")
