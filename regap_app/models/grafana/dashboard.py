@@ -38,9 +38,10 @@ class Dashboard:
 
         if self.rows:
             for row_name, row_panels in self.rows.items():
-                dashboard_obj = dashboard_obj.with_row(Row(row_name))
+                row = Row(row_name)
                 for panel in row_panels:
-                    dashboard_obj = dashboard_obj.with_panel(panel.generate())
+                    row = row.with_panel(panel.generate())
+                dashboard_obj = dashboard_obj.with_row(row)
 
         return dashboard_obj
 
