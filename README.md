@@ -146,10 +146,23 @@ Available and/or needed parameters from Oktoflow to build internal representatio
 |                 |                |                          |          |                                                     |            |
 | `PanelPosition` | x              | int                      | x        |                                                     |            |
 |                 | y              | int                      | x        |                                                     |            |
-|                 | width          | int                      | x        |                                                     |
-|                 | height         | int                      | x        |                                                     |
+|                 | width          | int                      | x        |                                                     |            |
+|                 | height         | int                      | x        |                                                     |            |
 |                 |                |                          | x        |                                                     |            |
 
 ### Units
 
 [Grafana Unit Format](https://github.com/grafana/grafana/blob/main/packages/grafana-data/src/valueFormats/categories.ts)
+
+
+### Supported panel types
+
+| Type       | Limitations                     |
+| ---------- | ------------------------------- |
+| timeseries |                                 |
+| gauge      |                                 |
+| barchart   |                                 |
+| table      |                                 |
+| stat       |                                 |
+| piechart   |                                 |
+| image      | Implemented via Text panel HTML |
