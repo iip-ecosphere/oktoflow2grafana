@@ -7,7 +7,7 @@ from grafana_foundation_sdk.models.dashboard import GridPos
 from grafana_foundation_sdk.models.text import TextMode
 from pydantic.dataclasses import Field, dataclass
 
-from regap_app.models.grafana.datasource import InfluxQueryBuilder
+from regap_app.models.grafana.datasource import InfluxQueryBuilder, TestDataQueryBuilder
 from regap_app.models.grafana.legend import Legend, PieLegend
 
 logger = logging.getLogger(__name__)
@@ -56,7 +56,7 @@ class Panel:
     title: str
     unit: PanelUnitTypesEnum | str
     datasource_uid: str
-    query: str | Dict[str, str | List[str]]
+    query: str | Dict[str, str | List[str] | int | float]
     panel_type: PanelTypesEnum = PanelTypesEnum.TIMESERIES
 
     description: Optional[str] = None
@@ -142,11 +142,22 @@ class Panel:
 
         # check if panel supports queries
         if has_query_support:
-            datasource_obj = InfluxQueryBuilder(query=self.query, datasource=self.datasource_uid)
-            if hasattr(panel_obj, "datasource"):
-                panel_obj = panel_obj.datasource({"uid": self.datasource_uid})
-            if hasattr(panel_obj, "with_target"):
-                panel_obj = panel_obj.with_target(datasource_obj)
+            if self.datasource_uid in ("grafana-testdata-datasource", "testdata"):
+                # Build a TestData scenario target
+                datasource_obj = TestDataQueryBuilder(scenario=self.query, datasource=self.datasource_uid)
+                if hasattr(panel_obj, "datasource"):
+                    panel_obj = panel_obj.datasource(
+                        {"type": "grafana-testdata-datasource", "uid": self.datasource_uid}
+                    )
+                if hasattr(panel_obj, "with_target"):
+                    panel_obj = panel_obj.with_target(datasource_obj)
+            else:
+                # Default: Build Influx2/Flux target
+                datasource_obj = InfluxQueryBuilder(query=self.query, datasource=self.datasource_uid)
+                if hasattr(panel_obj, "datasource"):
+                    panel_obj = panel_obj.datasource({"uid": self.datasource_uid})
+                if hasattr(panel_obj, "with_target"):
+                    panel_obj = panel_obj.with_target(datasource_obj)
 
         # Add axis limits if set
         if self.axis_max_soft and hasattr(panel_obj, "axis_soft_max"):

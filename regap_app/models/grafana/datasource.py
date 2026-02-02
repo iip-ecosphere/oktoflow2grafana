@@ -13,6 +13,91 @@ class Datasource:
     uid: str
 
 
+class TestDataQuery(cogvariants.Dataquery):
+    """
+    Dataquery payload for Grafana's built-in TestData datasource.
+
+    Expected top-level keys include (depending on the selected scenario):
+      - scenarioId: e.g. "random_walk", "predictable_pulse", ...
+      - refId: "A", "B", ...
+      - alias, startValue, min, max, spread, etc.
+
+    """
+
+    ref_id: Optional[str]
+    hide: Optional[bool]
+    scenario: Dict[str, Any]
+    datasource: Optional[str] = None  # UID of the TestData datasource
+
+    def __init__(
+        self,
+        scenario: Dict[str, Any],
+        datasource: Optional[str] = None,
+        ref_id: Optional[str] = None,
+        hide: Optional[bool] = None,
+    ):
+        self.scenario = scenario or {}
+        self.datasource = datasource
+        self.ref_id = ref_id
+        self.hide = hide
+
+    def to_json(self) -> dict[str, object]:
+        payload: dict[str, object] = dict(self.scenario)
+        if self.datasource is not None:
+            payload["datasource"] = {"type": "grafana-testdata-datasource", "uid": self.datasource}
+        if self.ref_id is not None:
+            payload["refId"] = self.ref_id
+        if self.hide is not None:
+            payload["hide"] = self.hide
+        return payload
+
+    @classmethod
+    def from_json(cls, data: dict[str, Any]) -> Self:
+        args: dict[str, Any] = {}
+        scenario = dict(data)
+        if "datasource" in scenario:
+            ds = scenario.pop("datasource")
+            if isinstance(ds, dict) and "uid" in ds:
+                args["datasource"] = ds["uid"]
+        if "refId" in scenario:
+            args["ref_id"] = scenario.pop("refId")
+        if "hide" in scenario:
+            args["hide"] = scenario.pop("hide")
+
+        args["scenario"] = scenario
+        return cls(**args)
+
+
+def testdata_query_variant_config() -> cogruntime.DataqueryConfig:
+    # Register TestData under its plugin id so the SDK knows how to (un)marshal it
+    return cogruntime.DataqueryConfig(
+        identifier="grafana-testdata-datasource",  # Grafana datasource plugin ID
+        from_json_hook=TestDataQuery.from_json,
+    )
+
+
+class TestDataQueryBuilder(builder.Builder[TestDataQuery]):
+    _internal: TestDataQuery
+
+    def __init__(self, scenario: Dict[str, Any], datasource: Optional[str] = None):
+        self._internal = TestDataQuery(scenario=scenario, datasource=datasource)
+
+    def build(self) -> TestDataQuery:
+        return self._internal
+
+    def ref_id(self, ref_id: str) -> Self:
+        self._internal.ref_id = ref_id
+        return self
+
+    def hide(self, hide: bool) -> Self:
+        self._internal.hide = hide
+        return self
+
+
+# Register the new variant so with_target(...) accepts it like other queries
+register_dataquery_variant(testdata_query_variant_config())
+
+
 @dataclass
 class InfluxDB2Datasource(Datasource):
     url: str
