@@ -42,6 +42,8 @@ services:
       - "./container/grafana/data:/var/lib/grafana"
     environment:
       - TZ=Europe/Berlin
+      - GF_SECURITY_COOKIE_SECURE=false
+      - GF_SECURITY_COOKIE_SAMESITE=lax
 
 networks:
   net:
