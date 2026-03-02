@@ -25,14 +25,14 @@ class TestConverter(unittest.TestCase):
             data = json.load(fp)
         return UpdateDashboardRequest.model_validate(data)
 
-    def panel_by_display_name(self, dashboard, display_name: str, row_name: Optional[str] = None):
+    def panel_by_title(self, dashboard, title: str, row_name: Optional[str] = None):
         if row_name is None:
             for p in dashboard.panels:
-                if p.display_name == display_name:
+                if p.title == title:
                     return p
         else:
             for p in dashboard.rows[row_name]:
-                if p.display_name == display_name:
+                if p.title == title:
                     return p
         return None
 
@@ -42,9 +42,13 @@ class TestConverter(unittest.TestCase):
         self.assertEqual(len(dashboard.panels), 0)
         self.assertIn("row_0", dashboard.rows)
         panels = dashboard.rows["row_0"]
-        self.assertEqual(len(panels), 2)
-        self.assertEqual(panels[0].query["fields"], ["state_name"])
+        self.assertEqual(len(panels), 3)
+        self.assertEqual(panels[0].title, "Logo")
+        self.assertEqual(panels[0].query["fields"], [])
+        self.assertEqual(panels[1].title, "Energy comparison")
         self.assertGreaterEqual(len(panels[1].query["fields"]), 3)
+        self.assertEqual(panels[2].title, "Machine States")
+        self.assertEqual(panels[2].query["fields"], ["state_name"])
 
         # A couple of sanity checks
         for i, p in enumerate(dashboard.panels):
@@ -62,11 +66,11 @@ class TestConverter(unittest.TestCase):
 
                 self.assert_dashboard_common(dashboard)
 
-                panel_state = self.panel_by_display_name(dashboard, "Machine States", row_name="row_0")
+                panel_state = self.panel_by_title(dashboard, "Machine States", row_name="row_0")
                 self.assertIsNotNone(panel_state)
                 self.assertEqual(panel_state.query["fields"], ["state_name"])
 
-                panel_energy = self.panel_by_display_name(dashboard, "Energy comparison", row_name="row_0")
+                panel_energy = self.panel_by_title(dashboard, "Energy comparison", row_name="row_0")
                 self.assertIsNotNone(panel_energy)
 
     def test_missing_row_is_created_and_logged(self):
@@ -100,7 +104,7 @@ class TestConverter(unittest.TestCase):
         self.assertEqual(ds.url, "http://localhost:8086")
         self.assertEqual(ds.organization, "oktoflow")
 
-        # Converter always sets token="not sent" unless overridden
+        # Converter always sets token="not sent" unless this is overwritten
         self.assertEqual(ds.token, "not sent")
 
     def test_datasources_converter(self):

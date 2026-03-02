@@ -123,7 +123,7 @@ run-container-image-release: container-image-release
 
 .PHONY: run-container-project
 run-container-project: container-compose.yaml container-image-release
-	chmod -R a+rwX container
+	sudo chmod -R a+rwX container
 	$(CONTAINER_CMD) compose -f container-compose.yaml up
 
 README.pdf: $(VENV_DEV_MARKER) README.md

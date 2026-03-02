@@ -133,12 +133,28 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                     if fields is None:
                                         panel_config["fields"] = []
                                     elif isinstance(fields, list):
-                                        panel_config["fields"] = fields
+                                        # Extract db and display names for fields
+                                        fields_extracted = []
+                                        for field in fields:
+                                            field_name = None
+                                            field_display = None
+                                            for field_entry in field["value"]:
+                                                field_entry_id = field_entry.get("idShort")
+                                                if field_entry_id == "name":
+                                                    field_name = field_entry["value"]
+                                                elif field_entry_id == "displayName":
+                                                    field_display = field_entry["value"]
+                                            if not field_display:
+                                                field_display = field_name
+                                            fields_extracted.append((field_name, field_display))
+                                        panel_config["fields"] = fields_extracted
                                     elif "," in fields:
                                         # Workaround for AAS-JSON string output
-                                        panel_config["fields"] = fields.split(",")
+                                        panel_config["fields"] = [(field_name, field_name) for field_name in fields.split(",")]
                                     else:
-                                        panel_config["fields"] = [fields]
+                                        # single field name
+                                        field_name = fields
+                                        panel_config["fields"] = [(field_name, field_name)]
 
                                 elif entry_id == "panel_type":
                                     raw = entry.get("value")
@@ -152,6 +168,13 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                             exc_info=True,
                                         )
                                         panel_config["__invalid__"] = True
+
+                                elif entry_id == "custom_options":
+                                    panel_config["custom_options"] = {}
+                                    for custom_option in entry["value"]:
+                                        custom_key = custom_option["idShort"]
+                                        custom_value = custom_option["value"]
+                                        panel_config["custom_options"][custom_key] = custom_value
 
                             if panel_config.get("__invalid__"):
                                 continue
@@ -188,14 +211,15 @@ def create_dashboard_from_oktoflow(asset_administration: UpdateDashboardRequest)
                                 panel_type=panel_config["panel_type"],
                                 title=panel_config["title"],
                                 description=panel_config["description"],
-                                display_name=panel_config["displayName"],
+                                display_name=panel_config["displayName"] if len(panel_config["fields"]) <= 1 else None,
                                 unit=panel_config["unit"],
                                 datasource_uid=panel_config["datasource_uid"],
                                 query={
                                     "bucket": panel_config["bucket"],
                                     "measurement": panel_config["measurement"],
-                                    "fields": panel_config["fields"],
+                                    "fields": [field[0] for field in panel_config["fields"]],
                                 },
+                                custom_options=panel_config.get("custom_options"),
                             )
 
                             # --- Defensive tweak for missing rows ---

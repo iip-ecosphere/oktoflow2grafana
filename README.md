@@ -1,7 +1,7 @@
 # ReGaP App - Grafana Auto Configuration
 
 An application to automatically create and edit Grafana dashboards.
-
+https://github.com/iip-ecosphere/oktoflow2grafana
 
 ## How to use this app
 

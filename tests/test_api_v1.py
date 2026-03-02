@@ -111,6 +111,11 @@ class TestAPIv1Example(unittest.IsolatedAsyncioTestCase):
 
 
 class TestAPIv1Real(unittest.IsolatedAsyncioTestCase):
+    FIXTURE_FILES = [
+        "ReGaPApp-mmv3.json",
+        "MdzhApp-mmv3.json",
+    ]
+
     async def asyncSetUp(self) -> None:
         self.config = {
             "base_url": "http://localhost:3000",
@@ -119,7 +124,7 @@ class TestAPIv1Real(unittest.IsolatedAsyncioTestCase):
         }
 
     async def test_update_dashboard(self):
-        for file_name in ("MdzhApp.json", "ReGaPApp.json"):
+        for file_name in self.FIXTURE_FILES:
             input_file = Path(__file__).parent / "files" / file_name
 
             with input_file.open("r") as fp:
