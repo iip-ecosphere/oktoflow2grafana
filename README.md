@@ -18,6 +18,8 @@ sudo apt update && sudo apt install git make docker.io docker-buildx docker-comp
 wget -qO- https://astral.sh/uv/install.sh | sh
 ```
 
+[Installation Troubleshooting](#installation-troubleshooting)
+
 Example for container runtime permissions:
 ```
 sudo usermod -a -G docker $USER
@@ -166,3 +168,26 @@ Available and/or needed parameters from Oktoflow to build internal representatio
 | stat       |                                 |
 | piechart   |                                 |
 | image      | Implemented via Text panel HTML |
+
+## Installation Troubleshooting
+
+### Missing Docker Compose
+
+If Docker was installed previously without Docker Compose. You can install it using the following commands:
+
+```bash
+sudo apt update
+sudo apt install docker-compose-v2
+```
+
+### Legacy Docker Version Issues
+
+Older versions of Docker do not include the `buildx` feature. You can manually install `buildx` by downloading the binary using the following commands:
+
+```
+mkdir -p ~/.docker/cli-plugins/
+ARCH=amd64  # or arm64, depending on your system
+BUILDX_URL=$(curl -s https://raw.githubusercontent.com/docker/actions-toolkit/main/.github/buildx-lab-releases.json | jq -r ".latest.assets[] | select(endswith(\"linux-$ARCH\"))")
+curl -L --output ~/.docker/cli-plugins/docker-buildx $BUILDX_URL
+chmod a+x ~/.docker/cli-plugins/docker-buildx
+```
