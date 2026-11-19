@@ -108,18 +108,18 @@ $(WHEEL): $(SRC) pyproject.toml
 
 .PHONY: container-image-base
 container-image-base: uv.lock
-	$(CONTAINER_CMD) build --load --target base -t bitmotec/$(APP_NAME)-base:latest -f container/containerfile .
+	$(CONTAINER_CMD) build --load --target base -t iip-ecosphere/$(APP_NAME)-base:latest -f container/containerfile .
 
 .PHONY: container-image-release
 container-image-release: container-image-base uv.lock
-	$(CONTAINER_CMD) build --load --progress=plain --target release -t bitmotec/$(APP_NAME):$(VERSION) -t bitmotec/$(APP_NAME):latest -f container/containerfile .
+	$(CONTAINER_CMD) build --load --progress=plain --target release -t iip-ecosphere/$(APP_NAME):$(VERSION) -t iip-ecosphere/$(APP_NAME):latest -f container/containerfile .
 
 .PHONY: rebuild-image
 rebuild-image: container-image-release
 
 .PHONY: run-container-image-release
 run-container-image-release: container-image-release
-	$(CONTAINER_CMD) run --rm -it -p 8080:8080/tcp bitmotec/$(APP_NAME):latest
+	$(CONTAINER_CMD) run --rm -it -p 8080:8080/tcp iip-ecosphere/$(APP_NAME):latest
 
 .PHONY: run-container-project
 run-container-project: container-compose.yaml container-image-release

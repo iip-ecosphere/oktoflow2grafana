@@ -1,7 +1,7 @@
 services:
 
   regap-app:
-    image: bitmotec/regap-app:latest
+    image: iip-ecosphere/regap-app:latest
     container_name: regap-app
     restart: "no"
     networks:
